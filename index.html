@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Salsette — Creative Growth Agency</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --c1:#c1e2f5;
+    --c2:#76c4e0;
+    --c3:#2e94b8;
+    --c4:#0a6286;
+    --c5:#033e60;
+    --black:#0a0a0a;
+    --white:#ffffff;
+    --ease:cubic-bezier(.16,.8,.3,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--black);
+    background:var(--white);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    line-height:1.08;
+    letter-spacing:-0.01em;
+    color:var(--c5);
+  }
+  em{font-style:italic;font-weight:500;color:var(--c4);}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--c4);
+  }
+  .eyebrow::before{content:"";width:18px;height:1px;background:var(--c4);}
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:15px 28px;border-radius:100px;font-size:14px;font-weight:600;
+    letter-spacing:.01em;cursor:pointer;border:1px solid transparent;
+    transition:transform .35s var(--ease), background .3s ease, color .3s ease, border-color .3s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--c5);color:var(--white);}
+  .btn-primary:hover{background:var(--c4);transform:translateY(-2px);}
+  .btn-ghost{background:transparent;color:var(--c5);border-color:rgba(3,62,96,.25);}
+  .btn-ghost:hover{border-color:var(--c5);transform:translateY(-2px);}
+  .btn-light{background:var(--white);color:var(--c5);}
+  .btn-light:hover{background:var(--c1);transform:translateY(-2px);}
+  .btn-outline-light{background:transparent;color:var(--white);border-color:rgba(255,255,255,.4);}
+  .btn-outline-light:hover{border-color:#fff;background:rgba(255,255,255,.08);transform:translateY(-2px);}
+
+  /* ---------- Nav ---------- */
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    padding:20px 0;
+    background:rgba(255,255,255,.72);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(3,62,96,.08);
+    transition:padding .3s ease;
+  }
+  nav{display:flex;align-items:center;justify-content:space-between;}
+  .logo{font-family:'Fraunces',serif;font-weight:700;font-size:21px;color:var(--c5);letter-spacing:-0.01em;}
+  .logo span{color:var(--c3);}
+  .nav-links{display:flex;gap:36px;align-items:center;}
+  .nav-links a{font-size:14px;font-weight:500;color:var(--c5);opacity:.75;transition:opacity .25s ease;}
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{display:flex;align-items:center;gap:18px;}
+  .menu-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
+  .menu-toggle span{width:22px;height:2px;background:var(--c5);}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    padding:172px 0 0;
+    background:linear-gradient(180deg,#ffffff 0%, var(--c1) 130%);
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;
+    padding-bottom:70px;
+  }
+  .hero h1{font-size:clamp(38px,5.2vw,68px);max-width:640px;}
+  .hero p.lead{
+    margin-top:22px;font-size:18px;color:#2b3d47;max-width:460px;font-weight:400;
+  }
+  .hero-ctas{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap;}
+  .hero-visual{position:relative;height:520px;}
+  .hero-visual img{
+    position:absolute;border-radius:14px;object-fit:cover;
+    box-shadow:0 30px 60px -20px rgba(3,62,96,.35);
+  }
+  .hero-img-a{width:66%;height:360px;top:0;right:0;z-index:2;}
+  .hero-img-b{width:52%;height:230px;left:0;bottom:0;z-index:3;border:5px solid #fff;}
+  .hero-badge{
+    position:absolute;left:18px;top:38%;z-index:4;
+    background:var(--white);border-radius:12px;padding:14px 18px;
+    box-shadow:0 20px 40px -12px rgba(3,62,96,.28);
+    font-size:13px;font-weight:600;color:var(--c5);
+    display:flex;align-items:center;gap:10px;
+    animation:floaty 5s ease-in-out infinite;
+  }
+  .hero-badge .dot{width:8px;height:8px;border-radius:50%;background:#39c07a;}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+
+  .stat-strip{
+    border-top:1px solid rgba(3,62,96,.12);
+    padding:26px 0;
+  }
+  .stat-strip .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;}
+  .stat{text-align:left;}
+  .stat b{display:block;font-family:'Fraunces',serif;font-size:30px;color:var(--c5);font-weight:600;}
+  .stat span{font-size:13px;color:#5b7482;}
+
+  .tide{display:block;width:100%;height:auto;position:relative;z-index:1;}
+  .tide path{
+    fill:none;stroke:var(--c3);stroke-width:1.4;
+    stroke-dasharray:8 7;
+    animation:tidewave 14s linear infinite;
+    opacity:.55;
+  }
+  @keyframes tidewave{to{stroke-dashoffset:-300;}}
+
+  /* ---------- Section basics ---------- */
+  section{padding:110px 0;}
+  .section-head{max-width:640px;margin-bottom:56px;}
+  .section-head h2{font-size:clamp(30px,3.6vw,44px);margin-top:14px;}
+  .section-head p{margin-top:16px;font-size:16px;color:#425964;max-width:520px;}
+  .tint{background:var(--c1);}
+
+  /* reveal on scroll */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease), transform .8s var(--ease);}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  /* ---------- Services ---------- */
+  .services-grid{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
+    background:rgba(3,62,96,.12);border:1px solid rgba(3,62,96,.12);border-radius:18px;overflow:hidden;
+  }
+  .service-card{
+    background:var(--white);padding:34px 28px;min-height:200px;
+    display:flex;flex-direction:column;justify-content:space-between;
+    transition:background .35s ease;
+  }
+  .service-card:hover{background:var(--c1);}
+  .service-card .num{font-size:12px;font-weight:600;color:var(--c3);letter-spacing:.08em;}
+  .service-card h3{font-size:19px;margin-top:26px;color:var(--c5);font-weight:600;}
+  .service-card p{font-size:13.5px;color:#54707d;margin-top:8px;}
+
+  /* ---------- Why ---------- */
+  .why-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center;}
+  .why-img{border-radius:16px;overflow:hidden;height:460px;}
+  .why-img img{width:100%;height:100%;object-fit:cover;}
+  .why-list{display:flex;flex-direction:column;gap:0;}
+  .why-item{
+    display:grid;grid-template-columns:56px 1fr;gap:20px;
+    padding:26px 0;border-bottom:1px solid rgba(3,62,96,.12);
+  }
+  .why-item:first-child{padding-top:0;}
+  .why-item .ico{
+    width:44px;height:44px;border-radius:50%;background:var(--c1);
+    display:flex;align-items:center;justify-content:center;color:var(--c5);
+  }
+  .why-item h3{font-size:18px;margin-bottom:6px;}
+  .why-item p{font-size:14.5px;color:#4c6470;}
+
+  /* ---------- Portfolio ---------- */
+  .folio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .folio-card{
+    position:relative;border-radius:16px;overflow:hidden;height:380px;
+    box-shadow:0 20px 44px -22px rgba(3,62,96,.35);
+  }
+  .folio-card img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease);}
+  .folio-card:hover img{transform:scale(1.06);}
+  .folio-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(3,62,96,0) 35%, rgba(3,20,32,.86) 100%);
+    display:flex;flex-direction:column;justify-content:flex-end;padding:26px;
+  }
+  .folio-tag{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--c2);}
+  .folio-overlay h3{color:#fff;font-size:21px;margin-top:8px;}
+  .folio-metric{
+    margin-top:10px;display:inline-flex;align-self:flex-start;
+    background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);
+    padding:5px 12px;border-radius:100px;font-size:12.5px;color:#fff;font-weight:600;
+  }
+
+  /* ---------- Testimonials ---------- */
+  .test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;}
+  .test-card{
+    background:var(--white);border:1px solid rgba(3,62,96,.14);border-radius:16px;
+    padding:32px;display:flex;flex-direction:column;gap:20px;
+  }
+  .test-stars{color:var(--c3);font-size:14px;letter-spacing:2px;}
+  .test-card p.quote{font-size:15.5px;color:#33474f;font-family:'Fraunces',serif;font-weight:500;line-height:1.5;}
+  .test-person{display:flex;align-items:center;gap:12px;margin-top:auto;}
+  .test-person img{width:42px;height:42px;border-radius:50%;object-fit:cover;}
+  .test-person b{display:block;font-size:14px;color:var(--c5);}
+  .test-person span{font-size:12.5px;color:#5b7482;}
+
+  /* ---------- Process ---------- */
+  .process-wrap{position:relative;}
+  .process-line{position:absolute;top:34px;left:0;right:0;z-index:0;}
+  .process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative;z-index:1;}
+  .process-step .num-badge{
+    width:68px;height:68px;border-radius:50%;background:var(--c5);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:24px;font-weight:600;
+    margin-bottom:26px;
+  }
+  .process-step h3{font-size:22px;margin-bottom:10px;}
+  .process-step p{font-size:14.5px;color:#4c6470;max-width:300px;}
+
+  /* ---------- FAQ ---------- */
+  .faq-list{max-width:760px;}
+  .faq-item{border-bottom:1px solid rgba(3,62,96,.14);}
+  .faq-q{
+    width:100%;text-align:left;background:none;border:none;cursor:pointer;
+    padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;
+    font-family:'Fraunces',serif;font-size:18px;font-weight:600;color:var(--c5);
+  }
+  .faq-q .plus{
+    flex-shrink:0;width:26px;height:26px;border-radius:50%;border:1px solid rgba(3,62,96,.3);
+    position:relative;transition:transform .35s var(--ease), background .3s ease;
+  }
+  .faq-q .plus::before,.faq-q .plus::after{
+    content:"";position:absolute;background:var(--c5);top:50%;left:50%;transform:translate(-50%,-50%);
+  }
+  .faq-q .plus::before{width:10px;height:1.4px;}
+  .faq-q .plus::after{width:1.4px;height:10px;transition:opacity .3s ease;}
+  .faq-item.open .faq-q .plus{background:var(--c5);transform:rotate(180deg);}
+  .faq-item.open .faq-q .plus::before,.faq-item.open .faq-q .plus::after{background:#fff;}
+  .faq-item.open .faq-q .plus::after{opacity:0;}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .45s var(--ease);}
+  .faq-a p{padding:0 0 26px;font-size:15px;color:#4c6470;max-width:640px;}
+
+  /* ---------- Final CTA ---------- */
+  .final-cta{
+    background:var(--c5);color:#fff;border-radius:26px;
+    padding:80px 60px;text-align:center;position:relative;overflow:hidden;
+  }
+  .final-cta h2{color:#fff;font-size:clamp(30px,4vw,46px);max-width:640px;margin:0 auto;}
+  .final-cta p{color:var(--c1);margin-top:16px;font-size:16px;}
+  .final-cta .hero-ctas{justify-content:center;margin-top:34px;}
+  .final-cta .tide path{stroke:rgba(255,255,255,.5);}
+  .final-cta .tide{position:absolute;bottom:-10px;left:0;opacity:.4;}
+
+  /* ---------- Footer ---------- */
+  footer{background:#04283f;color:#cfe3ec;padding:64px 0 30px;}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.12);}
+  footer .logo{color:#fff;}
+  footer .logo span{color:var(--c2);}
+  .foot-tag{margin-top:14px;font-size:14px;color:#9fbccb;max-width:260px;}
+  .foot-col h4{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#7fa5b8;margin-bottom:16px;font-weight:600;}
+  .foot-col a,.foot-col p{display:block;font-size:14px;color:#cfe3ec;margin-bottom:10px;opacity:.9;}
+  .foot-col a:hover{opacity:1;color:var(--c2);}
+  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;font-size:13px;color:#7fa5b8;flex-wrap:wrap;gap:12px;}
+  .socials{display:flex;gap:14px;}
+  .socials a{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;transition:all .3s ease;}
+  .socials a:hover{background:var(--c2);border-color:var(--c2);}
+
+  /* ---------- Modal ---------- */
+  .modal-overlay{
+    position:fixed;inset:0;z-index:200;
+    background:rgba(3,20,32,.55);
+    backdrop-filter:blur(4px);
+    display:flex;align-items:center;justify-content:center;
+    padding:24px;
+    opacity:0;visibility:hidden;
+    transition:opacity .35s var(--ease), visibility .35s var(--ease);
+  }
+  .modal-overlay.active{opacity:1;visibility:visible;}
+  .modal-box{
+    background:#fff;border-radius:20px;max-width:480px;width:100%;
+    padding:44px 40px;position:relative;
+    box-shadow:0 40px 80px -20px rgba(3,20,32,.5);
+    transform:translateY(18px) scale(.98);
+    transition:transform .4s var(--ease);
+    max-height:90vh;overflow-y:auto;
+  }
+  .modal-overlay.active .modal-box{transform:translateY(0) scale(1);}
+  .modal-close{
+    position:absolute;top:18px;right:18px;
+    width:34px;height:34px;border-radius:50%;border:1px solid rgba(3,62,96,.2);
+    background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    font-size:16px;color:var(--c5);transition:background .25s ease;
+  }
+  .modal-close:hover{background:var(--c1);}
+  .modal-box .eyebrow{margin-bottom:10px;}
+  .modal-box h3{font-size:26px;margin-bottom:8px;}
+  .modal-box p.modal-sub{font-size:14.5px;color:#4c6470;margin-bottom:28px;}
+  .form-field{margin-bottom:18px;}
+  .form-field label{display:block;font-size:12.5px;font-weight:600;color:var(--c5);margin-bottom:7px;letter-spacing:.02em;}
+  .form-field input,.form-field textarea,.form-field select{
+    width:100%;padding:13px 14px;border-radius:10px;border:1px solid rgba(3,62,96,.22);
+    font-family:'Inter',sans-serif;font-size:14.5px;color:var(--black);
+    background:#fbfdfe;transition:border-color .25s ease, background .25s ease;
+  }
+  .form-field input:focus,.form-field textarea:focus,.form-field select:focus{
+    outline:none;border-color:var(--c4);background:#fff;
+  }
+  .form-field textarea{resize:vertical;min-height:80px;}
+  .modal-box .btn-primary{width:100%;margin-top:6px;padding:15px;}
+  .modal-note{font-size:12px;color:#7c93a0;margin-top:14px;text-align:center;}
+  .form-success{display:none;text-align:center;padding:20px 0;}
+  .form-success.active{display:block;}
+  .form-success .check{
+    width:56px;height:56px;border-radius:50%;background:var(--c1);color:var(--c5);
+    display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 18px;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:980px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-visual{height:400px;margin-top:20px;}
+    .services-grid{grid-template-columns:repeat(2,1fr);}
+    .why-grid{grid-template-columns:1fr;}
+    .why-img{height:320px;}
+    .folio-grid{grid-template-columns:repeat(2,1fr);}
+    .test-grid{grid-template-columns:1fr;}
+    .process-grid{grid-template-columns:1fr;gap:50px;}
+    .process-line{display:none;}
+    .foot-grid{grid-template-columns:1fr 1fr;gap:32px;}
+  }
+  @media (max-width:680px){
+    .nav-links{display:none;}
+    .menu-toggle{display:flex;}
+    .hero{padding-top:130px;}
+    .hero-ctas{flex-direction:column;align-items:stretch;}
+    .hero-ctas .btn{width:100%;}
+    .stat-strip .wrap{flex-direction:column;gap:18px;}
+    section{padding:74px 0;}
+    .services-grid{grid-template-columns:1fr;}
+    .folio-grid{grid-template-columns:1fr;}
+    .final-cta{padding:56px 26px;}
+    .foot-grid{grid-template-columns:1fr;}
+    .foot-bottom{flex-direction:column;align-items:flex-start;}
+  }
+</style>
+</head>
+<body>
+
+<header id="site-header">
+  <div class="wrap">
+    <nav>
+      <a href="#top" class="logo">Sal<span>sette</span></a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="nav-cta">
+        <a href="#contact" class="btn btn-primary js-open-modal">Book a Discovery Call</a>
+        <button class="menu-toggle" aria-label="menu"><span></span><span></span><span></span></button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" style="padding-top:172px;">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="reveal in">
+          <span class="eyebrow">Creative Growth Agency</span>
+          <h1>Brands don't grow<br>by chance. They grow by <em>design.</em></h1>
+          <p class="lead">Salsette blends strategy, content, and performance media to turn creators, startups, and businesses into brands people can't scroll past.</p>
+          <div class="hero-ctas">
+            <a href="#contact" class="btn btn-primary js-open-modal">Book a Discovery Call</a>
+            <a href="#work" class="btn btn-ghost">View Our Work</a>
+          </div>
+        </div>
+        <div class="hero-visual reveal in">
+          <img class="hero-img-a" src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=900&q=80" alt="Creative team collaborating">
+          <img class="hero-img-b" src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=700&q=80" alt="Content creator filming">
+          <div class="hero-badge"><span class="dot"></span> +180% avg. revenue growth</div>
+        </div>
+      </div>
+    </div>
+
+    <svg class="tide" viewBox="0 0 1200 60" preserveAspectRatio="none">
+      <path d="M0 30 Q 50 10, 100 30 T 200 30 T 300 30 T 400 30 T 500 30 T 600 30 T 700 30 T 800 30 T 900 30 T 1000 30 T 1100 30 T 1200 30"/>
+    </svg>
+
+    <div class="stat-strip">
+      <div class="wrap">
+        <div class="stat"><b>150+</b><span>Brands scaled</span></div>
+        <div class="stat"><b>3.4x</b><span>Average paid media ROAS</span></div>
+        <div class="stat"><b>40M+</b><span>Monthly content views generated</span></div>
+        <div class="stat"><b>6 yrs</b><span>Building measurable growth</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">What We Do</span>
+        <h2>One team, every growth lever.</h2>
+        <p>From first strategy session to running paid campaigns, Salsette covers the full brand-to-revenue journey — so nothing gets lost between agencies.</p>
+      </div>
+      <div class="services-grid reveal">
+        <div class="service-card">
+          <span class="num">01</span>
+          <div><h3>Brand Strategy</h3><p>Positioning, voice, and identity built around how your audience actually decides.</p></div>
+        </div>
+        <div class="service-card">
+          <span class="num">02</span>
+          <div><h3>Social Media Management</h3><p>Consistent, on-brand presence that turns followers into a real community.</p></div>
+        </div>
+        <div class="service-card">
+          <span class="num">03</span>
+          <div><h3>Content Creation</h3><p>Photo, video, and copy produced to convert — not just to post.</p></div>
+        </div>
+        <div class="service-card">
+          <span class="num">04</span>
+          <div><h3>Paid Advertising</h3><p>Meta, TikTok, and Google campaigns built for profitable scale, not vanity clicks.</p></div>
+        </div>
+        <div class="service-card">
+          <span class="num">05</span>
+          <div><h3>Website Design</h3><p>Fast, premium sites engineered to hold attention and close the sale.</p></div>
+        </div>
+        <div class="service-card">
+          <span class="num">06</span>
+          <div><h3>Performance Marketing</h3><p>Full-funnel tracking and optimization tied directly to revenue, not reach.</p></div>
+        </div>
+        <div class="service-card">
+          <span class="num">07</span>
+          <div><h3>Creative Consulting</h3><p>An outside creative director's eye on your next launch, rebrand, or campaign.</p></div>
+        </div>
+        <div class="service-card" style="background:var(--c5);justify-content:center;">
+          <div><h3 style="color:#fff;">Ready to talk?</h3><p style="color:var(--c1);margin-top:10px;">Let's map your growth plan in a free 20-minute call.</p>
+          <a href="#contact" class="btn btn-light js-open-modal" style="margin-top:20px;">Book a Discovery Call</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY SALSETTE -->
+  <section class="tint">
+    <div class="wrap why-grid">
+      <div class="why-img reveal">
+        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=900&q=80" alt="Strategy session with founders">
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">Why Salsette</span>
+        <h2 style="margin-top:14px;">Creative that's led by data, not guesswork.</h2>
+        <div class="why-list" style="margin-top:36px;">
+          <div class="why-item">
+            <div class="ico">◆</div>
+            <div><h3>Strategic first</h3><p>Every campaign starts with a growth thesis, not a mood board.</p></div>
+          </div>
+          <div class="why-item">
+            <div class="ico">▲</div>
+            <div><h3>Data-driven</h3><p>We track cost per result and revenue, and adjust weekly, not quarterly.</p></div>
+          </div>
+          <div class="why-item">
+            <div class="ico">●</div>
+            <div><h3>Creatively obsessed</h3><p>Strong ideas still need craft — our in-house creatives make sure it looks premium.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Selected Work</span>
+        <h2>Results our clients can point to.</h2>
+      </div>
+      <div class="folio-grid reveal">
+        <div class="folio-card">
+          <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?auto=format&fit=crop&w=700&q=80" alt="Creator content case study">
+          <div class="folio-overlay">
+            <span class="folio-tag">Creator Brand</span>
+            <h3>Studio Nine</h3>
+            <span class="folio-metric">+220% follower growth</span>
+          </div>
+        </div>
+        <div class="folio-card">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&w=700&q=80" alt="Startup workspace case study">
+          <div class="folio-overlay">
+            <span class="folio-tag">D2C Startup</span>
+            <h3>Northline Goods</h3>
+            <span class="folio-metric">4.1x paid ad ROAS</span>
+          </div>
+        </div>
+        <div class="folio-card">
+          <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=700&q=80" alt="Business rebrand case study">
+          <div class="folio-overlay">
+            <span class="folio-tag">Rebrand + Web</span>
+            <h3>Marlow & Co.</h3>
+            <span class="folio-metric">+65% site conversion</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="tint">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Client Words</span>
+        <h2>Don't just take our word for it.</h2>
+      </div>
+      <div class="test-grid reveal">
+        <div class="test-card">
+          <div class="test-stars">★★★★★</div>
+          <p class="quote">"Salsette rebuilt our entire funnel in six weeks. Revenue hasn't dipped below that new baseline since."</p>
+          <div class="test-person">
+            <img src="https://images.unsplash.com/photo-1547425260-76bcadfb4f2c?auto=format&fit=crop&w=100&q=80" alt="Client photo">
+            <div><b>Amara Chen</b><span>Founder, Northline Goods</span></div>
+          </div>
+        </div>
+        <div class="test-card">
+          <div class="test-stars">★★★★★</div>
+          <p class="quote">"They understood my creator brand faster than any agency I'd worked with. The content finally looks premium."</p>
+          <div class="test-person">
+            <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=100&q=80" alt="Client photo">
+            <div><b>Devon Marsh</b><span>Creator, Studio Nine</span></div>
+          </div>
+        </div>
+        <div class="test-card">
+          <div class="test-stars">★★★★★</div>
+          <p class="quote">"Finally an agency that reports on revenue, not just reach. Our CAC dropped 38% in the first quarter."</p>
+          <div class="test-person">
+            <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=100&q=80" alt="Client photo">
+            <div><b>Priya Nair</b><span>CEO, Marlow & Co.</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">How We Work</span>
+        <h2>Three steps. No detours.</h2>
+      </div>
+      <div class="process-wrap reveal">
+        <div class="process-grid">
+          <div class="process-step">
+            <div class="num-badge">1</div>
+            <h3>Discover</h3>
+            <p>We audit your brand, market, and numbers to find where the growth actually is.</p>
+          </div>
+          <div class="process-step">
+            <div class="num-badge">2</div>
+            <h3>Create</h3>
+            <p>Strategy becomes content, campaigns, and design — built to a premium standard.</p>
+          </div>
+          <div class="process-step">
+            <div class="num-badge">3</div>
+            <h3>Grow</h3>
+            <p>We launch, measure, and optimize weekly against revenue, not just reach.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="tint" id="faq">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Good to Know</span>
+        <h2>Frequently asked questions.</h2>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q">Who does Salsette work with? <span class="plus"></span></button>
+          <div class="faq-a"><p>Creators, early-stage startups, and established businesses who want brand and growth handled by one team instead of five vendors.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">How fast will we see results? <span class="plus"></span></button>
+          <div class="faq-a"><p>Most clients see measurable movement in paid channels within 3–4 weeks, with brand and organic growth building over 90 days.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Do you work month-to-month? <span class="plus"></span></button>
+          <div class="faq-a"><p>Yes. We earn renewal through results — most engagements run month-to-month after an initial 90-day growth sprint.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">What does a discovery call involve? <span class="plus"></span></button>
+          <div class="faq-a"><p>A free 20-minute conversation about your goals, current numbers, and whether we're the right fit — no deck, no pressure.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can you handle both content and paid ads? <span class="plus"></span></button>
+          <div class="faq-a"><p>That's the point of Salsette — one team producing the creative and running the media it appears in, so nothing gets lost in handoff.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="final-cta reveal">
+        <span class="eyebrow" style="color:var(--c2);"><span style="color:var(--c2);">●</span> Let's Talk Growth</span>
+        <h2 style="margin-top:16px;">Ready to turn attention into revenue?</h2>
+        <p>Book a free 20-minute discovery call — leave with a clear growth plan, no obligation.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-light js-open-modal">Book a Discovery Call</a>
+          <a href="#work" class="btn btn-outline-light">View Our Work</a>
+        </div>
+        <svg class="tide" viewBox="0 0 1200 60" preserveAspectRatio="none">
+          <path d="M0 30 Q 50 10, 100 30 T 200 30 T 300 30 T 400 30 T 500 30 T 600 30 T 700 30 T 800 30 T 900 30 T 1000 30 T 1100 30 T 1200 30"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a href="#top" class="logo">Sal<span>sette</span></a>
+        <p class="foot-tag">A creative growth agency for creators, startups, and businesses who want brand and revenue moving together.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Explore</h4>
+        <a href="#services">Services</a>
+        <a href="#work">Work</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+      </div>
+      <div class="foot-col">
+        <h4>Contact</h4>
+        <a href="mailto:hello@salsette.co">hello@salsette.co</a>
+        <a href="tel:+11234567890">+1 (123) 456-7890</a>
+        <p>Mumbai · Remote-first</p>
+      </div>
+      <div class="foot-col">
+        <h4>Follow</h4>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">IG</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="X">X</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Salsette Creative Growth Agency. All rights reserved.</span>
+      <span>Privacy Policy · Terms</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
+
+    <div id="formView">
+      <span class="eyebrow">Discovery Call</span>
+      <h3>Let's map your growth plan.</h3>
+      <p class="modal-sub">Tell us a bit about your brand — we'll reply within one business day to schedule your free 20-minute call.</p>
+
+      <form id="bookingForm" action="https://formspree.io/f/yourFormID" method="POST">
+        <div class="form-field">
+          <label for="f-name">Full name</label>
+          <input type="text" id="f-name" name="name" required placeholder="Jane Cooper">
+        </div>
+        <div class="form-field">
+          <label for="f-email">Email</label>
+          <input type="email" id="f-email" name="email" required placeholder="jane@company.com">
+        </div>
+        <div class="form-field">
+          <label for="f-company">Company / brand name</label>
+          <input type="text" id="f-company" name="company" placeholder="Northline Goods">
+        </div>
+        <div class="form-field">
+          <label for="f-goal">What are you looking to grow?</label>
+          <select id="f-goal" name="goal">
+            <option>Brand strategy</option>
+            <option>Social media management</option>
+            <option>Content creation</option>
+            <option>Paid advertising</option>
+            <option>Website design</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="f-notes">Anything else we should know? (optional)</label>
+          <textarea id="f-notes" name="notes" placeholder="Current revenue, timeline, links to your brand..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Request my discovery call</button>
+        <p class="modal-note">No spam, ever. We'll only use this to reply about your call.</p>
+      </form>
+    </div>
+
+    <div class="form-success" id="formSuccess">
+      <div class="check">✓</div>
+      <h3>Request received.</h3>
+      <p class="modal-sub">Thanks — we'll email you within one business day to find a time that works.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  // Reveal on scroll
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:0.15});
+  revealEls.forEach(el=>io.observe(el));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item=>{
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click',()=>{
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o=>{
+        if(o!==item){ o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null; }
+      });
+      if(isOpen){ item.classList.remove('open'); a.style.maxHeight = null; }
+      else{ item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+    });
+  });
+
+  // Header shrink
+  const header = document.getElementById('site-header');
+  window.addEventListener('scroll',()=>{
+    header.style.padding = window.scrollY > 40 ? '12px 0' : '20px 0';
+  });
+
+  // Mobile menu (simple toggle of nav-links visibility)
+  const toggle = document.querySelector('.menu-toggle');
+  const links = document.querySelector('.nav-links');
+  toggle.addEventListener('click',()=>{
+    const shown = links.style.display === 'flex';
+    links.style.display = shown ? 'none' : 'flex';
+    if(!shown){
+      links.style.cssText = 'display:flex;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:20px 32px;gap:18px;box-shadow:0 20px 30px -20px rgba(3,62,96,.3);';
+    }
+  });
+
+  // Booking modal
+  const modal = document.getElementById('bookingModal');
+  const modalClose = document.getElementById('modalClose');
+  const formView = document.getElementById('formView');
+  const formSuccess = document.getElementById('formSuccess');
+  const bookingForm = document.getElementById('bookingForm');
+
+  function openModal(e){
+    if(e) e.preventDefault();
+    modal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(){
+    modal.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.js-open-modal').forEach(btn=>{
+    btn.addEventListener('click', openModal);
+  });
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+
+  bookingForm.addEventListener('submit', async function(e){
+    e.preventDefault();
+    const btn = bookingForm.querySelector('button[type="submit"]');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    try{
+      const res = await fetch(bookingForm.action, {
+        method: 'POST',
+        body: new FormData(bookingForm),
+        headers: { 'Accept': 'application/json' }
+      });
+      if(res.ok){
+        formView.style.display = 'none';
+        formSuccess.classList.add('active');
+      } else {
+        alert('Something went wrong — please email us directly at hello@salsette.co');
+        btn.textContent = 'Request my discovery call';
+        btn.disabled = false;
+      }
+    } catch(err){
+      alert('Something went wrong — please email us directly at hello@salsette.co');
+      btn.textContent = 'Request my discovery call';
+      btn.disabled = false;
+    }
+  });
+
+  // Respect reduced motion
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    document.querySelectorAll('.tide path, .hero-badge').forEach(el=>{ el.style.animation='none'; });
+  }
+</script>
+
+</body>
+</html>

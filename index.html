@@ -3,705 +3,1422 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Salsette — Creative Growth Agency</title>
+<title>Salsette / Creative Growth Agency</title>
+<meta name="description" content="Salsette blends strategy, content, and performance media to turn creators, startups, and businesses into brands people can't scroll past.">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500;1,9..144,600;1,9..144,700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+
 <style>
-  :root{
-    --c1:#c1e2f5;
-    --c2:#76c4e0;
-    --c3:#2e94b8;
-    --c4:#0a6286;
-    --c5:#033e60;
-    --black:#0a0a0a;
-    --white:#ffffff;
-    --ease:cubic-bezier(.16,.8,.3,1);
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    font-family:'Inter',sans-serif;
-    color:var(--black);
-    background:var(--white);
-    line-height:1.5;
-    -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
-  }
-  h1,h2,h3,h4{
-    font-family:'Fraunces',serif;
-    font-weight:600;
-    line-height:1.08;
-    letter-spacing:-0.01em;
-    color:var(--c5);
-  }
-  em{font-style:italic;font-weight:500;color:var(--c4);}
-  a{color:inherit;text-decoration:none;}
-  img{max-width:100%;display:block;}
-  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:8px;
-    font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;
-    color:var(--c4);
-  }
-  .eyebrow::before{content:"";width:18px;height:1px;background:var(--c4);}
+/* ============================================================
+   SALSETTE / SWISS BRUTALISM
+   Paper ground, black rules, mono instrumentation, serif display.
+   ============================================================ */
 
-  /* ---------- Buttons ---------- */
-  .btn{
-    display:inline-flex;align-items:center;justify-content:center;gap:8px;
-    padding:15px 28px;border-radius:100px;font-size:14px;font-weight:600;
-    letter-spacing:.01em;cursor:pointer;border:1px solid transparent;
-    transition:transform .35s var(--ease), background .3s ease, color .3s ease, border-color .3s ease;
-    white-space:nowrap;
-  }
-  .btn-primary{background:var(--c5);color:var(--white);}
-  .btn-primary:hover{background:var(--c4);transform:translateY(-2px);}
-  .btn-ghost{background:transparent;color:var(--c5);border-color:rgba(3,62,96,.25);}
-  .btn-ghost:hover{border-color:var(--c5);transform:translateY(-2px);}
-  .btn-light{background:var(--white);color:var(--c5);}
-  .btn-light:hover{background:var(--c1);transform:translateY(-2px);}
-  .btn-outline-light{background:transparent;color:var(--white);border-color:rgba(255,255,255,.4);}
-  .btn-outline-light:hover{border-color:#fff;background:rgba(255,255,255,.08);transform:translateY(-2px);}
+:root{
+  /* Brand */
+  --pale:#c1e2f5;
+  --sky:#76c4e0;
+  --mid:#2e94b8;
+  --deep:#0a6286;
+  --navy:#033e60;
 
-  /* ---------- Nav ---------- */
-  header{
-    position:fixed;top:0;left:0;right:0;z-index:100;
-    padding:20px 0;
-    background:rgba(255,255,255,.72);
-    backdrop-filter:blur(14px);
-    border-bottom:1px solid rgba(3,62,96,.08);
-    transition:padding .3s ease;
-  }
-  nav{display:flex;align-items:center;justify-content:space-between;}
-  .logo{font-family:'Fraunces',serif;font-weight:700;font-size:21px;color:var(--c5);letter-spacing:-0.01em;}
-  .logo span{color:var(--c3);}
-  .nav-links{display:flex;gap:36px;align-items:center;}
-  .nav-links a{font-size:14px;font-weight:500;color:var(--c5);opacity:.75;transition:opacity .25s ease;}
-  .nav-links a:hover{opacity:1;}
-  .nav-cta{display:flex;align-items:center;gap:18px;}
-  .menu-toggle{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;}
-  .menu-toggle span{width:22px;height:2px;background:var(--c5);}
+  /* Ground */
+  --paper:#F5F3EE;
+  --paper-2:#EBE8E0;
+  --ink:#0A0A0A;
+  --white:#ffffff;
 
-  /* ---------- Hero ---------- */
-  .hero{
-    position:relative;
-    padding:172px 0 0;
-    background:linear-gradient(180deg,#ffffff 0%, var(--c1) 130%);
-    overflow:hidden;
-  }
-  .hero-grid{
-    display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;
-    padding-bottom:70px;
-  }
-  .hero h1{font-size:clamp(38px,5.2vw,68px);max-width:640px;}
-  .hero p.lead{
-    margin-top:22px;font-size:18px;color:#2b3d47;max-width:460px;font-weight:400;
-  }
-  .hero-ctas{display:flex;gap:14px;margin-top:38px;flex-wrap:wrap;}
-  .hero-visual{position:relative;height:520px;}
-  .hero-visual img{
-    position:absolute;border-radius:14px;object-fit:cover;
-    box-shadow:0 30px 60px -20px rgba(3,62,96,.35);
-  }
-  .hero-img-a{width:66%;height:360px;top:0;right:0;z-index:2;}
-  .hero-img-b{width:52%;height:230px;left:0;bottom:0;z-index:3;border:5px solid #fff;}
-  .hero-badge{
-    position:absolute;left:18px;top:38%;z-index:4;
-    background:var(--white);border-radius:12px;padding:14px 18px;
-    box-shadow:0 20px 40px -12px rgba(3,62,96,.28);
-    font-size:13px;font-weight:600;color:var(--c5);
-    display:flex;align-items:center;gap:10px;
-    animation:floaty 5s ease-in-out infinite;
-  }
-  .hero-badge .dot{width:8px;height:8px;border-radius:50%;background:#39c07a;}
-  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  --rule:rgba(10,10,10,.16);
+  --rule-soft:rgba(10,10,10,.08);
 
-  .stat-strip{
-    border-top:1px solid rgba(3,62,96,.12);
-    padding:26px 0;
-  }
-  .stat-strip .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;}
-  .stat{text-align:left;}
-  .stat b{display:block;font-family:'Fraunces',serif;font-size:30px;color:var(--c5);font-weight:600;}
-  .stat span{font-size:13px;color:#5b7482;}
+  --gut:clamp(20px,4vw,64px);
+  --hud:44px;
 
-  .tide{display:block;width:100%;height:auto;position:relative;z-index:1;}
-  .tide path{
-    fill:none;stroke:var(--c3);stroke-width:1.4;
-    stroke-dasharray:8 7;
-    animation:tidewave 14s linear infinite;
-    opacity:.55;
-  }
-  @keyframes tidewave{to{stroke-dashoffset:-300;}}
+  --ff-display:'Fraunces',Georgia,serif;
+  --ff-body:'Satoshi','Helvetica Neue',Arial,sans-serif;
+  --ff-mono:'JetBrains Mono',ui-monospace,monospace;
 
-  /* ---------- Section basics ---------- */
-  section{padding:110px 0;}
-  .section-head{max-width:640px;margin-bottom:56px;}
-  .section-head h2{font-size:clamp(30px,3.6vw,44px);margin-top:14px;}
-  .section-head p{margin-top:16px;font-size:16px;color:#425964;max-width:520px;}
-  .tint{background:var(--c1);}
+  --ez:cubic-bezier(.16,1,.3,1);
+}
 
-  /* reveal on scroll */
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ease), transform .8s var(--ease);}
-  .reveal.in{opacity:1;transform:translateY(0);}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;}
+body{
+  font-family:var(--ff-body);
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+  font-variant-numeric:tabular-nums;
+}
+body.locked{overflow:hidden;height:100vh;}
+img,svg{display:block;max-width:100%;}
+a{color:inherit;text-decoration:none;}
+button,input,select,textarea{font:inherit;color:inherit;}
+::selection{background:var(--navy);color:var(--pale);}
 
-  /* ---------- Services ---------- */
-  .services-grid{
-    display:grid;grid-template-columns:repeat(4,1fr);gap:1px;
-    background:rgba(3,62,96,.12);border:1px solid rgba(3,62,96,.12);border-radius:18px;overflow:hidden;
-  }
-  .service-card{
-    background:var(--white);padding:34px 28px;min-height:200px;
-    display:flex;flex-direction:column;justify-content:space-between;
-    transition:background .35s ease;
-  }
-  .service-card:hover{background:var(--c1);}
-  .service-card .num{font-size:12px;font-weight:600;color:var(--c3);letter-spacing:.08em;}
-  .service-card h3{font-size:19px;margin-top:26px;color:var(--c5);font-weight:600;}
-  .service-card p{font-size:13.5px;color:#54707d;margin-top:8px;}
+/* ---------- Type primitives ---------- */
+.mono{
+  font-family:var(--ff-mono);
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  font-weight:500;
+  line-height:1;
+}
+.display{
+  font-family:var(--ff-display);
+  font-weight:600;
+  line-height:.92;
+  letter-spacing:-.035em;
+  color:var(--navy);
+}
+.display em{font-style:italic;font-weight:500;color:var(--mid);}
+.h-xl{font-size:clamp(3.1rem,10.5vw,10.5rem);}
+.h-lg{font-size:clamp(2.4rem,6.6vw,6rem);}
+.h-md{font-size:clamp(1.7rem,3.4vw,3.1rem);}
+.lede{
+  font-size:clamp(1rem,1.32vw,1.24rem);
+  line-height:1.62;
+  color:rgba(10,10,10,.72);
+  max-width:52ch;
+}
 
-  /* ---------- Why ---------- */
-  .why-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:64px;align-items:center;}
-  .why-img{border-radius:16px;overflow:hidden;height:460px;}
-  .why-img img{width:100%;height:100%;object-fit:cover;}
-  .why-list{display:flex;flex-direction:column;gap:0;}
-  .why-item{
-    display:grid;grid-template-columns:56px 1fr;gap:20px;
-    padding:26px 0;border-bottom:1px solid rgba(3,62,96,.12);
-  }
-  .why-item:first-child{padding-top:0;}
-  .why-item .ico{
-    width:44px;height:44px;border-radius:50%;background:var(--c1);
-    display:flex;align-items:center;justify-content:center;color:var(--c5);
-  }
-  .why-item h3{font-size:18px;margin-bottom:6px;}
-  .why-item p{font-size:14.5px;color:#4c6470;}
+/* ---------- Texture layers ---------- */
+.grain{
+  position:fixed;inset:0;z-index:9000;pointer-events:none;
+  opacity:.5;mix-blend-mode:multiply;
+}
+.colgrid{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  display:grid;grid-template-columns:repeat(12,1fr);
+  padding:0 var(--gut);
+}
+.colgrid i{border-left:1px solid rgba(10,10,10,.045);}
+.colgrid i:last-child{border-right:1px solid rgba(10,10,10,.045);}
+@media(max-width:900px){ .colgrid{grid-template-columns:repeat(4,1fr);} }
 
-  /* ---------- Process ---------- */
-  .process-wrap{position:relative;}
-  .process-line{position:absolute;top:34px;left:0;right:0;z-index:0;}
-  .process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;position:relative;z-index:1;}
-  .process-step .num-badge{
-    width:68px;height:68px;border-radius:50%;background:var(--c5);color:#fff;
-    display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:24px;font-weight:600;
-    margin-bottom:26px;
-  }
-  .process-step h3{font-size:22px;margin-bottom:10px;}
-  .process-step p{font-size:14.5px;color:#4c6470;max-width:300px;}
+/* Registration marks */
+.reg{position:absolute;width:14px;height:14px;opacity:.45;pointer-events:none;color:var(--ink);}
+.reg::before,.reg::after{content:'';position:absolute;background:currentColor;}
+.reg::before{top:50%;left:0;right:0;height:1px;}
+.reg::after{left:50%;top:0;bottom:0;width:1px;}
 
-  /* ---------- FAQ ---------- */
-  .faq-list{max-width:760px;}
-  .faq-item{border-bottom:1px solid rgba(3,62,96,.14);}
-  .faq-q{
-    width:100%;text-align:left;background:none;border:none;cursor:pointer;
-    padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:20px;
-    font-family:'Fraunces',serif;font-size:18px;font-weight:600;color:var(--c5);
-  }
-  .faq-q .plus{
-    flex-shrink:0;width:26px;height:26px;border-radius:50%;border:1px solid rgba(3,62,96,.3);
-    position:relative;transition:transform .35s var(--ease), background .3s ease;
-  }
-  .faq-q .plus::before,.faq-q .plus::after{
-    content:"";position:absolute;background:var(--c5);top:50%;left:50%;transform:translate(-50%,-50%);
-  }
-  .faq-q .plus::before{width:10px;height:1.4px;}
-  .faq-q .plus::after{width:1.4px;height:10px;transition:opacity .3s ease;}
-  .faq-item.open .faq-q .plus{background:var(--c5);transform:rotate(180deg);}
-  .faq-item.open .faq-q .plus::before,.faq-item.open .faq-q .plus::after{background:#fff;}
-  .faq-item.open .faq-q .plus::after{opacity:0;}
-  .faq-a{max-height:0;overflow:hidden;transition:max-height .45s var(--ease);}
-  .faq-a p{padding:0 0 26px;font-size:15px;color:#4c6470;max-width:640px;}
+/* ============================================================
+   LOADER  (00)
+   ============================================================ */
+#loader{
+  position:fixed;inset:0;z-index:10000;background:var(--paper);
+  display:flex;flex-direction:column;justify-content:space-between;
+  padding:var(--gut);
+  transition:transform 1s var(--ez);
+}
+#loader.done{transform:translateY(-101%);}
+.load-top{display:flex;justify-content:space-between;align-items:flex-start;}
+.load-mid{
+  display:flex;align-items:baseline;gap:clamp(12px,2vw,28px);
+  font-family:var(--ff-display);font-weight:700;
+  font-size:clamp(3rem,13vw,12rem);line-height:.85;color:var(--navy);
+  letter-spacing:-.045em;
+}
+.load-mid .pct{font-family:var(--ff-mono);font-weight:700;font-size:clamp(2rem,7vw,6rem);color:var(--ink);letter-spacing:-.02em;}
+.load-bar{height:2px;background:rgba(10,10,10,.12);position:relative;}
+.load-bar i{position:absolute;inset:0 auto 0 0;width:0%;background:var(--navy);}
+.load-bot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;}
 
-  /* ---------- Final CTA ---------- */
-  .final-cta{
-    background:var(--c5);color:#fff;border-radius:26px;
-    padding:80px 60px;text-align:center;position:relative;overflow:hidden;
-  }
-  .final-cta h2{color:#fff;font-size:clamp(30px,4vw,46px);max-width:640px;margin:0 auto;}
-  .final-cta p{color:var(--c1);margin-top:16px;font-size:16px;}
-  .final-cta .hero-ctas{justify-content:center;margin-top:34px;}
-  .final-cta .tide path{stroke:rgba(255,255,255,.5);}
-  .final-cta .tide{position:absolute;bottom:-10px;left:0;opacity:.4;}
+/* ============================================================
+   HUD  — the signature instrument panel
+   ============================================================ */
+.hud{
+  position:fixed;top:0;left:0;right:0;height:var(--hud);z-index:900;
+  display:flex;align-items:stretch;
+  background:rgba(245,243,238,.86);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--ink);
+  transform:translateY(-100%);
+  transition:transform .7s var(--ez);
+}
+.hud.in{transform:translateY(0);}
+.hud-cell{
+  display:flex;align-items:center;gap:10px;
+  padding:0 14px;border-right:1px solid var(--rule);
+  white-space:nowrap;
+}
+.hud-cell:last-child{border-right:0;}
+.hud-brand{padding-left:var(--gut);}
+.logo{
+  font-family:var(--ff-display);font-weight:700;font-size:20px;
+  color:var(--navy);letter-spacing:-.02em;line-height:1;
+}
+.logo span{color:var(--mid);}
+.hud-live{flex:1;justify-content:flex-start;gap:14px;overflow:hidden;}
+.dot-live{width:6px;height:6px;background:var(--mid);flex:none;animation:pulse 1.6s steps(1) infinite;}
+@keyframes pulse{0%,49%{opacity:1}50%,100%{opacity:.15}}
+.hud-sec{color:var(--navy);font-weight:700;}
+.hud-links{display:flex;gap:0;}
+.hud-links a{
+  padding:0 14px;display:flex;align-items:center;
+  border-left:1px solid var(--rule);
+  font-family:var(--ff-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+  transition:background .12s steps(1),color .12s steps(1);
+}
+.hud-links a:hover{background:var(--navy);color:var(--paper);}
+.hud-cta{
+  background:var(--navy);color:var(--paper);
+  padding:0 20px;display:flex;align-items:center;
+  font-family:var(--ff-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;
+  border:0;cursor:pointer;position:relative;overflow:hidden;
+}
+.hud-cta span{position:relative;z-index:2;}
+.hud-cta::before{
+  content:'';position:absolute;inset:0;background:var(--mid);
+  transform:translateY(101%);transition:transform .3s var(--ez);
+}
+.hud-cta:hover::before{transform:translateY(0);}
+.burger{display:none;width:var(--hud);border:0;background:none;cursor:pointer;
+  flex-direction:column;gap:4px;align-items:center;justify-content:center;border-left:1px solid var(--rule);}
+.burger i{width:18px;height:2px;background:var(--ink);transition:transform .3s var(--ez),opacity .2s;}
+.burger.x i:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.burger.x i:nth-child(2){opacity:0;}
+.burger.x i:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
 
-  /* ---------- Footer ---------- */
-  footer{background:#04283f;color:#cfe3ec;padding:64px 0 30px;}
-  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:40px;padding-bottom:44px;border-bottom:1px solid rgba(255,255,255,.12);}
-  footer .logo{color:#fff;}
-  footer .logo span{color:var(--c2);}
-  .foot-tag{margin-top:14px;font-size:14px;color:#9fbccb;max-width:260px;}
-  .foot-col h4{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:#7fa5b8;margin-bottom:16px;font-weight:600;}
-  .foot-col a,.foot-col p{display:block;font-size:14px;color:#cfe3ec;margin-bottom:10px;opacity:.9;}
-  .foot-col a:hover{opacity:1;color:var(--c2);}
-  .foot-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:26px;font-size:13px;color:#7fa5b8;flex-wrap:wrap;gap:12px;}
-  .socials{display:flex;gap:14px;}
-  .socials a{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;transition:all .3s ease;}
-  .socials a:hover{background:var(--c2);border-color:var(--c2);}
+/* Scroll progress under HUD */
+.hud-prog{position:fixed;top:var(--hud);left:0;height:2px;background:var(--mid);z-index:901;width:0;}
 
-  /* ---------- Modal ---------- */
-  .modal-overlay{
-    position:fixed;inset:0;z-index:200;
-    background:rgba(3,20,32,.55);
-    backdrop-filter:blur(4px);
-    display:flex;align-items:center;justify-content:center;
-    padding:24px;
-    opacity:0;visibility:hidden;
-    transition:opacity .35s var(--ease), visibility .35s var(--ease);
-  }
-  .modal-overlay.active{opacity:1;visibility:visible;}
-  .modal-box{
-    background:#fff;border-radius:20px;max-width:480px;width:100%;
-    padding:44px 40px;position:relative;
-    box-shadow:0 40px 80px -20px rgba(3,20,32,.5);
-    transform:translateY(18px) scale(.98);
-    transition:transform .4s var(--ease);
-    max-height:90vh;overflow-y:auto;
-  }
-  .modal-overlay.active .modal-box{transform:translateY(0) scale(1);}
-  .modal-close{
-    position:absolute;top:18px;right:18px;
-    width:34px;height:34px;border-radius:50%;border:1px solid rgba(3,62,96,.2);
-    background:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
-    font-size:16px;color:var(--c5);transition:background .25s ease;
-  }
-  .modal-close:hover{background:var(--c1);}
-  .modal-box .eyebrow{margin-bottom:10px;}
-  .modal-box h3{font-size:26px;margin-bottom:8px;}
-  .modal-box p.modal-sub{font-size:14.5px;color:#4c6470;margin-bottom:28px;}
-  .form-field{margin-bottom:18px;}
-  .form-field label{display:block;font-size:12.5px;font-weight:600;color:var(--c5);margin-bottom:7px;letter-spacing:.02em;}
-  .form-field input,.form-field textarea,.form-field select{
-    width:100%;padding:13px 14px;border-radius:10px;border:1px solid rgba(3,62,96,.22);
-    font-family:'Inter',sans-serif;font-size:14.5px;color:var(--black);
-    background:#fbfdfe;transition:border-color .25s ease, background .25s ease;
-  }
-  .form-field input:focus,.form-field textarea:focus,.form-field select:focus{
-    outline:none;border-color:var(--c4);background:#fff;
-  }
-  .form-field textarea{resize:vertical;min-height:80px;}
-  .modal-box .btn-primary{width:100%;margin-top:6px;padding:15px;}
-  .modal-note{font-size:12px;color:#7c93a0;margin-top:14px;text-align:center;}
-  .form-success{display:none;text-align:center;padding:20px 0;}
-  .form-success.active{display:block;}
-  .form-success .check{
-    width:56px;height:56px;border-radius:50%;background:var(--c1);color:var(--c5);
-    display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 18px;
-  }
+/* ---------- Mobile drawer ---------- */
+.drawer{
+  position:fixed;inset:var(--hud) 0 0 0;z-index:880;background:var(--navy);
+  padding:var(--gut);display:flex;flex-direction:column;justify-content:space-between;
+  transform:translateY(-101%);transition:transform .6s var(--ez);
+}
+.drawer.open{transform:translateY(0);}
+.drawer a.dlink{
+  display:block;font-family:var(--ff-display);font-weight:600;
+  font-size:clamp(2.2rem,11vw,4rem);color:var(--paper);
+  border-bottom:1px solid rgba(193,226,245,.2);padding:14px 0;letter-spacing:-.03em;
+}
+.drawer a.dlink em{font-style:normal;font-family:var(--ff-mono);font-size:12px;color:var(--sky);
+  vertical-align:super;margin-right:10px;letter-spacing:.1em;}
 
-  /* ---------- Responsive ---------- */
-  @media (max-width:980px){
-    .hero-grid{grid-template-columns:1fr;}
-    .hero-visual{height:400px;margin-top:20px;}
-    .services-grid{grid-template-columns:repeat(2,1fr);}
-    .why-grid{grid-template-columns:1fr;}
-    .why-img{height:320px;}
-    .process-grid{grid-template-columns:1fr;gap:50px;}
-    .process-line{display:none;}
-    .foot-grid{grid-template-columns:1fr 1fr;gap:32px;}
-  }
-  @media (max-width:680px){
-    .nav-links{display:none;}
-    .menu-toggle{display:flex;}
-    .hero{padding-top:130px;}
-    .hero-ctas{flex-direction:column;align-items:stretch;}
-    .hero-ctas .btn{width:100%;}
-    .stat-strip .wrap{flex-direction:column;gap:18px;}
-    section{padding:74px 0;}
-    .services-grid{grid-template-columns:1fr;}
-    .final-cta{padding:56px 26px;}
-    .foot-grid{grid-template-columns:1fr;}
-    .foot-bottom{flex-direction:column;align-items:flex-start;}
-  }
+/* ============================================================
+   LAYOUT SHELL
+   ============================================================ */
+main{position:relative;z-index:1;}
+.pad{padding-left:var(--gut);padding-right:var(--gut);}
+section{position:relative;}
+
+/* Section header block (editorial: label left, title indented) */
+.sec-head{
+  display:grid;grid-template-columns:minmax(120px,2fr) 10fr;gap:var(--gut);
+  padding-top:clamp(56px,7vw,110px);
+  border-top:1px solid var(--ink);
+}
+.sec-tag{position:sticky;top:calc(var(--hud) + 22px);align-self:start;}
+.sec-tag .n{display:block;font-family:var(--ff-mono);font-size:11px;color:var(--mid);letter-spacing:.14em;margin-bottom:7px;}
+.sec-tag .t{font-family:var(--ff-mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(10,10,10,.5);}
+@media(max-width:820px){
+  .sec-head{grid-template-columns:1fr;gap:22px;}
+  .sec-tag{position:static;display:flex;gap:12px;align-items:baseline;}
+  .sec-tag .n{margin:0;}
+}
+
+/* Reveal primitives */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s var(--ez),transform .8s var(--ez);}
+.rv.in{opacity:1;transform:none;}
+.clip{overflow:hidden;display:block;}
+.clip > span{display:block;transform:translateY(105%);transition:transform .95s var(--ez);}
+.clip.in > span{transform:translateY(0);}
+.ch{display:inline-block;transform:translateY(100%);opacity:0;transition:transform .8s var(--ez),opacity .5s ease;}
+.chw{display:inline-block;overflow:hidden;vertical-align:bottom;}
+.ch.in{transform:none;opacity:1;}
+
+/* ============================================================
+   01 HERO
+   ============================================================ */
+.hero{padding-top:calc(var(--hud) + clamp(46px,7vw,86px));}
+.hero-meta{
+  display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  padding-bottom:16px;border-bottom:1px solid var(--ink);
+  color:rgba(10,10,10,.55);
+}
+.hero-type{padding:clamp(26px,4.5vw,60px) 0 clamp(20px,3vw,40px);}
+.hero-l1{display:block;}
+.hero-l2{display:block;padding-left:clamp(0px,14vw,22vw);}
+.hero-l3{display:block;padding-left:clamp(0px,5vw,8vw);}
+
+.hero-body{
+  display:grid;grid-template-columns:1.15fr 1fr;gap:var(--gut);
+  align-items:end;padding-bottom:clamp(30px,4vw,56px);
+}
+@media(max-width:900px){.hero-body{grid-template-columns:1fr;gap:34px;align-items:start;}}
+
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:26px;}
+
+/* Buttons */
+.btn{
+  position:relative;display:inline-flex;align-items:center;gap:12px;
+  padding:15px 26px;border:1px solid var(--ink);background:transparent;cursor:pointer;
+  font-family:var(--ff-mono);font-size:11px;letter-spacing:.13em;text-transform:uppercase;font-weight:700;
+  overflow:hidden;transition:color .25s var(--ez),box-shadow .18s var(--ez),transform .18s var(--ez);
+  will-change:transform;
+}
+.btn s{position:relative;z-index:2;text-decoration:none;}
+.btn::before{
+  content:'';position:absolute;inset:0;background:var(--navy);
+  transform:translateY(101%);transition:transform .38s var(--ez);z-index:1;
+}
+.btn:hover{color:var(--paper);box-shadow:5px 5px 0 var(--ink);}
+.btn:hover::before{transform:translateY(0);}
+.btn.solid{background:var(--navy);color:var(--paper);border-color:var(--navy);}
+.btn.solid::before{background:var(--mid);}
+.btn.solid:hover{box-shadow:5px 5px 0 var(--ink);}
+.btn .ar{position:relative;z-index:2;transition:transform .3s var(--ez);}
+.btn:hover .ar{transform:translateX(5px);}
+
+/* Hero data plot */
+.plot{
+  border:1px solid var(--ink);background:var(--white);
+  position:relative;padding:16px;
+}
+.plot-hd{display:flex;justify-content:space-between;align-items:center;
+  padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--rule);}
+.plot svg{width:100%;height:auto;display:block;}
+.plot .path{stroke-dasharray:1000;stroke-dashoffset:1000;transition:stroke-dashoffset 2.6s var(--ez);}
+.plot.in .path{stroke-dashoffset:0;}
+.plot .bar{transform-origin:bottom;transform:scaleY(0);transition:transform .8s var(--ez);}
+.plot.in .bar{transform:scaleY(1);}
+.plot-ft{display:flex;justify-content:space-between;padding-top:12px;margin-top:12px;border-top:1px solid var(--rule);color:rgba(10,10,10,.5);}
+
+/* ---------- Tide wave ---------- */
+.tide-wrap{width:100%;line-height:0;overflow:hidden;background:var(--paper);}
+.tide{display:block;width:100%;height:30px;}
+.tide path{
+  fill:none;stroke:var(--mid);stroke-width:1.4;
+  stroke-dasharray:8 7;opacity:.55;
+  animation:tidewave 14s linear infinite;
+}
+@keyframes tidewave{to{stroke-dashoffset:-300;}}
+.tide-wrap.dark{background:var(--ink);}
+.tide-wrap.dark .tide path{stroke:var(--sky);opacity:.4;}
+
+/* ---------- Marquee ---------- */
+.marq{
+  border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);
+  background:var(--navy);color:var(--paper);overflow:hidden;
+  padding:13px 0;display:flex;
+}
+.marq-track{display:flex;flex:none;gap:0;animation:marq 34s linear infinite;will-change:transform;}
+.marq:hover .marq-track{animation-play-state:paused;}
+.marq-track span{
+  padding:0 26px;font-family:var(--ff-mono);font-size:12px;letter-spacing:.18em;
+  text-transform:uppercase;white-space:nowrap;display:flex;align-items:center;gap:26px;
+}
+.marq-track span::after{content:'';width:5px;height:5px;background:var(--sky);flex:none;}
+@keyframes marq{to{transform:translateX(-50%);}}
+.marq.rev .marq-track{animation-direction:reverse;}
+.marq.pale{background:var(--pale);color:var(--navy);}
+.marq.pale .marq-track span::after{background:var(--navy);}
+
+/* ============================================================
+   02 LEDGER / STATS
+   ============================================================ */
+.ledger{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--ink);}
+.led{
+  padding:clamp(26px,3.4vw,44px) clamp(16px,2vw,28px);
+  border-right:1px solid var(--ink);position:relative;overflow:hidden;
+  transition:background .2s steps(1);
+}
+.led:last-child{border-right:0;}
+.led:hover{background:var(--pale);}
+.led .num{
+  font-family:var(--ff-display);font-weight:700;line-height:.9;
+  font-size:clamp(2.6rem,6vw,5.4rem);color:var(--navy);letter-spacing:-.045em;
+  display:flex;align-items:baseline;
+}
+.led .num i{font-style:normal;font-size:.42em;color:var(--mid);margin-left:.06em;}
+.led .lab{margin-top:12px;color:rgba(10,10,10,.6);max-width:20ch;}
+.led .idx{position:absolute;top:12px;right:14px;color:rgba(10,10,10,.28);}
+@media(max-width:820px){
+  .ledger{grid-template-columns:repeat(2,1fr);}
+  .led:nth-child(2n){border-right:0;}
+  .led:nth-child(-n+2){border-bottom:1px solid var(--ink);}
+}
+
+/* ============================================================
+   03 SERVICES TABLE
+   ============================================================ */
+.svc-intro{padding:clamp(22px,3vw,40px) 0 clamp(34px,4.4vw,64px);}
+.svc-table{border-top:1px solid var(--ink);}
+.row{
+  display:grid;grid-template-columns:76px minmax(0,3.1fr) minmax(0,4.4fr) 56px;
+  align-items:center;gap:clamp(12px,2vw,28px);
+  border-bottom:1px solid var(--ink);
+  padding:clamp(17px,2.1vw,26px) 0;
+  position:relative;cursor:pointer;
+  transition:color .16s steps(1),padding .3s var(--ez);
+}
+.row::before{
+  content:'';position:absolute;inset:0;background:var(--navy);
+  transform:scaleY(0);transform-origin:bottom;
+  transition:transform .32s var(--ez);z-index:-1;
+}
+.row > *{position:relative;z-index:1;}
+.row:hover{color:var(--paper);padding-left:18px;padding-right:18px;}
+.row:hover::before{transform:scaleY(1);}
+.row .r-n{font-family:var(--ff-mono);font-size:11px;letter-spacing:.1em;color:var(--mid);}
+.row:hover .r-n{color:var(--sky);}
+.row .r-t{
+  font-family:var(--ff-display);font-weight:600;letter-spacing:-.025em;line-height:1.02;
+  font-size:clamp(1.35rem,2.9vw,2.5rem);color:var(--navy);
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.row:hover .r-t{color:var(--paper);}
+.row .r-d{color:rgba(10,10,10,.62);font-size:clamp(.88rem,1.05vw,1rem);line-height:1.5;}
+.row:hover .r-d{color:rgba(193,226,245,.9);}
+.row .r-x{
+  justify-self:end;width:34px;height:34px;border:1px solid currentColor;
+  display:flex;align-items:center;justify-content:center;flex:none;
+  transition:transform .35s var(--ez),background .2s steps(1);
+  font-family:var(--ff-mono);font-size:15px;line-height:1;
+}
+.row:hover .r-x{transform:rotate(135deg);background:var(--mid);color:var(--navy);border-color:var(--mid);}
+.tag-new{
+  font-family:var(--ff-mono);font-size:9.5px;letter-spacing:.16em;font-weight:700;
+  background:var(--mid);color:var(--white);padding:4px 8px;line-height:1;
+  animation:blip 2.4s steps(1) infinite;
+}
+.row:hover .tag-new{background:var(--sky);color:var(--navy);}
+@keyframes blip{0%,70%{opacity:1}71%,80%{opacity:.25}81%,100%{opacity:1}}
+@media(max-width:820px){
+  .row{grid-template-columns:52px 1fr 40px;grid-template-areas:"n t x" ". d d";row-gap:9px;}
+  .row .r-n{grid-area:n;} .row .r-t{grid-area:t;} .row .r-d{grid-area:d;} .row .r-x{grid-area:x;}
+}
+
+/* ============================================================
+   04 ONE-DAY WEBSITE  (inverted block)
+   ============================================================ */
+.day{background:var(--navy);color:var(--paper);position:relative;overflow:hidden;}
+.day::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,rgba(193,226,245,.07) 0 1px,transparent 1px 84px);
+}
+.day-in{position:relative;z-index:2;padding-top:clamp(56px,8vw,124px);padding-bottom:clamp(56px,8vw,124px);}
+.day-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  padding-bottom:26px;border-bottom:1px solid rgba(193,226,245,.28);color:var(--sky);}
+.day-grid{display:grid;grid-template-columns:1.25fr .95fr;gap:var(--gut);padding-top:clamp(30px,4vw,58px);align-items:start;}
+@media(max-width:900px){.day-grid{grid-template-columns:1fr;gap:44px;}}
+.day h2{color:var(--paper);}
+.day h2 em{color:var(--sky);}
+.day p.lede{color:rgba(193,226,245,.82);margin-top:24px;}
+
+/* Big 24 counter panel */
+.clock{border:1px solid rgba(193,226,245,.34);background:rgba(3,62,96,.5);}
+.clock-hd{display:flex;justify-content:space-between;align-items:center;
+  padding:12px 16px;border-bottom:1px solid rgba(193,226,245,.28);color:var(--sky);}
+.clock-big{
+  font-family:var(--ff-display);font-weight:700;line-height:.82;letter-spacing:-.05em;
+  font-size:clamp(6rem,17vw,13rem);color:var(--paper);
+  padding:18px 16px 6px;display:flex;align-items:baseline;justify-content:center;gap:.06em;
+}
+.clock-big i{font-style:normal;font-size:.2em;color:var(--sky);letter-spacing:.1em;font-family:var(--ff-mono);}
+.clock-sub{padding:0 16px 20px;text-align:center;color:rgba(193,226,245,.6);}
+.clock-steps{border-top:1px solid rgba(193,226,245,.28);}
+.cstep{display:flex;gap:14px;align-items:center;padding:14px 16px;
+  border-bottom:1px solid rgba(193,226,245,.14);transition:background .18s steps(1);}
+.cstep:last-child{border-bottom:0;}
+.cstep:hover{background:rgba(118,196,224,.14);}
+.cstep b{font-family:var(--ff-mono);font-size:11px;color:var(--sky);letter-spacing:.1em;flex:none;}
+.cstep span{font-size:.92rem;color:rgba(193,226,245,.88);}
+
+.day-list{margin-top:34px;border-top:1px solid rgba(193,226,245,.28);}
+.day-list div{display:flex;gap:16px;align-items:baseline;padding:15px 0;
+  border-bottom:1px solid rgba(193,226,245,.16);}
+.day-list b{font-family:var(--ff-mono);font-size:11px;color:var(--sky);letter-spacing:.1em;flex:none;width:34px;}
+.day-list p{color:rgba(193,226,245,.86);font-size:.98rem;}
+.btn.onlight{border-color:var(--pale);color:var(--pale);}
+.btn.onlight::before{background:var(--pale);}
+.btn.onlight:hover{color:var(--navy);box-shadow:5px 5px 0 var(--sky);}
+
+/* ============================================================
+   05 METHOD
+   ============================================================ */
+.method{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--ink);}
+.mcell{
+  padding:clamp(28px,3.6vw,52px) clamp(18px,2.2vw,34px) clamp(40px,5vw,72px);
+  border-right:1px solid var(--ink);position:relative;overflow:hidden;
+}
+.mcell:last-child{border-right:0;}
+.mcell .bigno{
+  position:absolute;right:-.06em;bottom:-.28em;
+  font-family:var(--ff-display);font-weight:700;font-size:clamp(7rem,13vw,13rem);
+  color:var(--navy);opacity:.07;line-height:1;pointer-events:none;letter-spacing:-.05em;
+  transition:opacity .4s var(--ez),transform .5s var(--ez);
+}
+.mcell:hover .bigno{opacity:.16;transform:translateY(-8px);}
+.mcell h3{font-family:var(--ff-display);font-weight:600;font-size:clamp(1.5rem,2.5vw,2.1rem);
+  color:var(--navy);letter-spacing:-.03em;line-height:1.05;margin:18px 0 12px;}
+.mcell p{color:rgba(10,10,10,.66);position:relative;z-index:1;}
+.mcell .swatch{width:100%;height:4px;background:var(--pale);position:relative;overflow:hidden;}
+.mcell .swatch i{position:absolute;inset:0 auto 0 0;width:0;background:var(--navy);transition:width 1.2s var(--ez);}
+.mcell.in .swatch i{width:100%;}
+@media(max-width:820px){
+  .method{grid-template-columns:1fr;}
+  .mcell{border-right:0;border-bottom:1px solid var(--ink);}
+  .mcell:last-child{border-bottom:0;}
+}
+
+/* ============================================================
+   06 PROCESS
+   ============================================================ */
+.proc{padding:clamp(26px,3vw,44px) 0 0;}
+.pstep{
+  display:grid;grid-template-columns:minmax(140px,1.6fr) minmax(0,3fr) minmax(0,4fr);
+  gap:var(--gut);align-items:baseline;
+  border-bottom:1px solid var(--ink);padding:clamp(26px,4vw,58px) 0;
+  transition:padding-left .4s var(--ez);
+}
+.pstep:hover{padding-left:16px;}
+.pstep .pn{
+  font-family:var(--ff-display);font-weight:700;line-height:.8;letter-spacing:-.05em;
+  font-size:clamp(3.4rem,9vw,8rem);color:var(--navy);
+  -webkit-text-stroke:1px var(--navy);color:transparent;
+  transition:color .35s var(--ez);
+}
+.pstep:hover .pn{color:var(--navy);}
+.pstep h3{font-family:var(--ff-display);font-weight:600;letter-spacing:-.03em;
+  font-size:clamp(1.7rem,3.4vw,3rem);color:var(--navy);line-height:1;}
+.pstep p{color:rgba(10,10,10,.66);}
+@media(max-width:820px){
+  .pstep{grid-template-columns:auto 1fr;grid-template-areas:"n h" "n p";gap:6px 18px;}
+  .pstep .pn{grid-area:n;} .pstep h3{grid-area:h;} .pstep p{grid-area:p;}
+}
+
+/* ============================================================
+   07 FAQ
+   ============================================================ */
+.faq{border-top:1px solid var(--ink);margin-top:clamp(26px,3vw,44px);}
+.qa{border-bottom:1px solid var(--ink);}
+.qa-btn{
+  width:100%;background:none;border:0;cursor:pointer;text-align:left;
+  display:grid;grid-template-columns:64px 1fr 42px;gap:clamp(10px,2vw,24px);
+  align-items:center;padding:clamp(19px,2.4vw,30px) 0;
+  transition:padding .3s var(--ez);
+}
+.qa-btn:hover{padding-left:14px;}
+.qa-btn .qn{font-family:var(--ff-mono);font-size:11px;color:var(--mid);letter-spacing:.1em;}
+.qa-btn .qt{
+  font-family:var(--ff-display);font-weight:600;letter-spacing:-.025em;line-height:1.1;
+  font-size:clamp(1.15rem,2.3vw,1.9rem);color:var(--navy);
+}
+.qa-btn .qx{
+  justify-self:end;width:30px;height:30px;border:1px solid var(--ink);flex:none;
+  display:flex;align-items:center;justify-content:center;font-family:var(--ff-mono);font-size:15px;
+  transition:transform .4s var(--ez),background .2s steps(1),color .2s steps(1);
+}
+.qa.open .qa-btn .qx{transform:rotate(135deg);background:var(--navy);color:var(--paper);border-color:var(--navy);}
+.qa-body{height:0;overflow:hidden;transition:height .5s var(--ez);}
+.qa-body p{
+  padding:0 clamp(10px,2vw,24px) clamp(24px,3vw,38px) 82px;
+  color:rgba(10,10,10,.68);max-width:74ch;
+}
+@media(max-width:820px){
+  .qa-btn{grid-template-columns:40px 1fr 34px;}
+  .qa-body p{padding-left:52px;}
+}
+
+/* ============================================================
+   08 CONTACT
+   ============================================================ */
+.cta{background:var(--pale);border-top:1px solid var(--ink);position:relative;overflow:hidden;}
+.cta-in{padding-top:clamp(52px,7vw,110px);padding-bottom:clamp(40px,5vw,72px);position:relative;z-index:2;}
+.cta-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
+  padding-bottom:24px;border-bottom:1px solid var(--navy);color:var(--deep);}
+.cta-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(34px,5vw,86px);padding-top:clamp(30px,4vw,56px);}
+@media(max-width:900px){.cta-grid{grid-template-columns:1fr;gap:46px;}}
+.cta h2{color:var(--navy);}
+.cta .lede{color:rgba(3,62,96,.78);margin-top:20px;}
+.cta-direct{margin-top:34px;border-top:1px solid rgba(3,62,96,.28);}
+.cta-direct a,.cta-direct div{
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  padding:14px 0;border-bottom:1px solid rgba(3,62,96,.18);
+  transition:padding .28s var(--ez);
+}
+.cta-direct a:hover{padding-left:12px;}
+.cta-direct .k{font-family:var(--ff-mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--deep);}
+.cta-direct .v{font-family:var(--ff-display);font-weight:600;font-size:clamp(1rem,1.5vw,1.25rem);color:var(--navy);}
+
+/* Form */
+.form{border:1px solid var(--navy);background:var(--paper);padding:clamp(20px,2.6vw,34px);}
+.form-hd{display:flex;justify-content:space-between;align-items:center;gap:14px;
+  padding-bottom:16px;margin-bottom:22px;border-bottom:1px solid var(--navy);}
+.field{margin-bottom:19px;}
+.field label{display:block;font-family:var(--ff-mono);font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;color:rgba(3,62,96,.66);margin-bottom:7px;}
+.field input,.field select,.field textarea{
+  width:100%;background:transparent;border:0;border-bottom:1px solid rgba(3,62,96,.34);
+  padding:9px 0;font-size:1rem;color:var(--navy);font-family:var(--ff-body);
+  transition:border-color .25s ease;border-radius:0;-webkit-appearance:none;appearance:none;
+}
+.field select{cursor:pointer;background-image:none;}
+.field textarea{resize:vertical;min-height:66px;}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-bottom-color:var(--mid);border-bottom-width:2px;}
+.field input::placeholder,.field textarea::placeholder{color:rgba(3,62,96,.34);}
+.form .btn{width:100%;justify-content:center;margin-top:8px;border-color:var(--navy);}
+.form-note{margin-top:14px;text-align:center;color:rgba(3,62,96,.55);}
+.form-ok{
+  display:none;border:1px solid var(--navy);padding:28px;text-align:center;
+  background:var(--navy);color:var(--pale);
+}
+.form-ok.show{display:block;}
+.form-ok b{display:block;font-family:var(--ff-display);font-weight:600;font-size:1.5rem;
+  color:var(--paper);margin-bottom:10px;letter-spacing:-.02em;}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer{background:var(--ink);color:var(--paper);position:relative;overflow:hidden;}
+.f-in{padding-top:clamp(46px,6vw,84px);position:relative;z-index:2;}
+.f-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:var(--gut);
+  padding-bottom:clamp(38px,5vw,66px);}
+@media(max-width:900px){.f-grid{grid-template-columns:1fr 1fr;gap:36px var(--gut);}}
+@media(max-width:520px){.f-grid{grid-template-columns:1fr;}}
+footer .logo{color:var(--paper);font-size:24px;}
+footer .logo span{color:var(--sky);}
+.f-tag{margin-top:16px;color:rgba(245,243,238,.6);max-width:34ch;font-size:.94rem;}
+.f-col h4{font-family:var(--ff-mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--sky);margin-bottom:18px;font-weight:500;}
+.f-col a,.f-col p{display:block;color:rgba(245,243,238,.72);margin-bottom:11px;font-size:.94rem;
+  transition:color .2s ease,transform .28s var(--ez);}
+.f-col a:hover{color:var(--sky);transform:translateX(5px);}
+.f-word{
+  font-family:var(--ff-display);font-weight:700;letter-spacing:-.055em;line-height:.78;
+  font-size:clamp(4.4rem,20vw,19rem);color:var(--paper);opacity:.09;
+  white-space:nowrap;user-select:none;pointer-events:none;margin-bottom:-.16em;
+}
+.f-bot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  padding:20px 0;border-top:1px solid rgba(245,243,238,.16);color:rgba(245,243,238,.46);}
+.f-bot a:hover{color:var(--sky);}
+
+/* ============================================================
+   CURSOR
+   ============================================================ */
+.cur,.cur-r{position:fixed;top:0;left:0;pointer-events:none;z-index:9500;
+  border-radius:50%;mix-blend-mode:difference;opacity:0;transition:opacity .3s ease;}
+.cur{width:7px;height:7px;background:#fff;margin:-3.5px 0 0 -3.5px;}
+.cur-r{width:34px;height:34px;border:1px solid rgba(255,255,255,.7);margin:-17px 0 0 -17px;
+  transition:opacity .3s ease,width .3s var(--ez),height .3s var(--ez),margin .3s var(--ez),border-color .3s;}
+.cur.on,.cur-r.on{opacity:1;}
+.cur-r.big{width:66px;height:66px;margin:-33px 0 0 -33px;border-color:#fff;}
+@media(hover:none),(max-width:900px){.cur,.cur-r{display:none;}}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:860px){
+  .hud-links,.hud-cta{display:none;}
+  .burger{display:flex;}
+  .hud-live{flex:1;}
+  .hero-l2{padding-left:0;}
+  .hero-l3{padding-left:0;}
+  .h-xl{font-size:clamp(3rem,14.5vw,7rem);letter-spacing:-.04em;}
+}
+@media(max-width:520px){
+  .hud-live .sep,.hud-live .clockv{display:none;}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important;}
+  .rv,.ch,.clip>span{opacity:1!important;transform:none!important;}
+}
 </style>
 </head>
-<body>
 
-<header id="site-header">
-  <div class="wrap">
-    <nav>
-      <a href="#top" class="logo">Sal<span>sette</span></a>
-      <div class="nav-links">
-        <a href="#services">Services</a>
-        <a href="#process">Process</a>
-        <a href="#faq">FAQ</a>
-      </div>
-      <div class="nav-cta">
-        <a href="#contact" class="btn btn-primary js-open-modal">Book a Discovery Call</a>
-        <button class="menu-toggle" aria-label="menu"><span></span><span></span><span></span></button>
-      </div>
-    </nav>
+<body class="locked">
+
+<!-- ============ GRAIN + COLUMN GRID ============ -->
+<svg class="grain" xmlns="http://www.w3.org/2000/svg">
+  <filter id="gr"><feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="4" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter>
+  <rect width="100%" height="100%" filter="url(#gr)" opacity="0.055"/>
+</svg>
+<div class="colgrid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+<!-- ============ 00 LOADER ============ -->
+<div id="loader">
+  <div class="load-top">
+    <span class="mono">(00) Salsette Creative Growth Agency</span>
+    <span class="mono">Mumbai, IN</span>
   </div>
+  <div>
+    <div class="load-mid">
+      <span id="loadWord">SALSETTE</span>
+      <span class="pct" id="loadPct">000</span>
+    </div>
+    <div class="load-bar" style="margin-top:28px"><i id="loadBar"></i></div>
+  </div>
+  <div class="load-bot">
+    <span class="mono">Loading growth systems</span>
+    <span class="mono" id="loadStatus">Init</span>
+  </div>
+</div>
+
+<!-- ============ HUD ============ -->
+<header class="hud" id="hud">
+  <div class="hud-cell hud-brand"><a href="#top" class="logo" data-cur>Sal<span>sette</span></a></div>
+  <div class="hud-cell hud-live">
+    <i class="dot-live"></i>
+    <span class="mono">Now viewing</span>
+    <span class="mono hud-sec" id="hudSec">Index</span>
+    <span class="mono sep" style="opacity:.3">/</span>
+    <span class="mono clockv" style="opacity:.55">IST <span id="hudClock">00:00:00</span></span>
+  </div>
+  <nav class="hud-links">
+    <a href="#services" data-cur>Services</a>
+    <a href="#oneday" data-cur>24hr Sites</a>
+    <a href="#process" data-cur>Process</a>
+    <a href="#faq" data-cur>FAQ</a>
+  </nav>
+  <button class="hud-cta" data-cur onclick="document.getElementById('contact').scrollIntoView()"><span>Book a Discovery Call</span></button>
+  <button class="burger" id="burger" aria-label="Menu"><i></i><i></i><i></i></button>
 </header>
+<div class="hud-prog" id="prog"></div>
+
+<!-- ============ MOBILE DRAWER ============ -->
+<div class="drawer" id="drawer">
+  <nav>
+    <a class="dlink" href="#services"><em>03</em>Services</a>
+    <a class="dlink" href="#oneday"><em>04</em>24hr Sites</a>
+    <a class="dlink" href="#process"><em>06</em>Process</a>
+    <a class="dlink" href="#faq"><em>07</em>FAQ</a>
+  </nav>
+  <div>
+    <a class="btn onlight" href="#contact" style="width:100%;justify-content:center"><s>Book a Discovery Call</s></a>
+    <p class="mono" style="color:rgba(193,226,245,.5);margin-top:20px">salsette.in@gmail.com / +91 95797 20572</p>
+  </div>
+</div>
 
 <main id="top">
 
-  <!-- HERO -->
-  <section class="hero" style="padding-top:172px;">
-    <div class="wrap">
-      <div class="hero-grid">
-        <div class="reveal in">
-          <span class="eyebrow">Creative Growth Agency</span>
-          <h1>Brands don't grow<br>by chance. They grow by <em>design.</em></h1>
-          <p class="lead">Salsette blends strategy, content, and performance media to turn creators, startups, and businesses into brands people can't scroll past.</p>
-          <div class="hero-ctas">
-            <a href="#contact" class="btn btn-primary js-open-modal">Book a Discovery Call</a>
-            <a href="#services" class="btn btn-ghost">What We Do</a>
-          </div>
-        </div>
-        <div class="hero-visual reveal in">
-          <img class="hero-img-a" src="https://images.unsplash.com/photo-1652404445394-99b607de5e95?auto=format&fit=crop&w=900&q=80" alt="Creative moodboard and brand reference wall">
-          <img class="hero-img-b" src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=700&q=80" alt="Performance analytics on screen">
-          <div class="hero-badge"><span class="dot"></span> +180% avg. revenue growth</div>
-        </div>
+<!-- ================= 01 HERO ================= -->
+<section class="hero pad" data-sec="Index" id="sec-01">
+  <div class="hero-meta mono">
+    <span>(01) Creative Growth Agency</span>
+    <span class="hide-sm">Strategy / Content / Media</span>
+    <span>Est. Mumbai</span>
+  </div>
+
+  <div class="hero-type">
+    <h1 class="display h-xl">
+      <span class="clip hero-l1"><span>Brands don't grow</span></span>
+      <span class="clip hero-l2"><span>by chance.</span></span>
+      <span class="clip hero-l3"><span>They grow by <em>design.</em></span></span>
+    </h1>
+  </div>
+
+  <div class="hero-body">
+    <div>
+      <p class="lede rv">Salsette blends strategy, content, and performance media to turn creators, startups, and businesses into brands people can't scroll past.</p>
+      <div class="hero-actions rv">
+        <a href="#contact" class="btn solid mag" data-cur><s>Book a Discovery Call</s><span class="ar">&rarr;</span></a>
+        <a href="#services" class="btn mag" data-cur><s>What We Do</s><span class="ar">&darr;</span></a>
       </div>
     </div>
 
+    <!-- Data plot -->
+    <div class="plot rv" id="plot">
+      <div class="plot-hd">
+        <span class="mono">Client growth index</span>
+        <span class="mono" style="color:var(--mid)">Live</span>
+      </div>
+      <svg viewBox="0 0 320 130" preserveAspectRatio="none" aria-hidden="true">
+        <g stroke="rgba(10,10,10,.09)" stroke-width="1">
+          <line x1="0" y1="26" x2="320" y2="26"/><line x1="0" y1="60" x2="320" y2="60"/>
+          <line x1="0" y1="94" x2="320" y2="94"/><line x1="0" y1="128" x2="320" y2="128"/>
+        </g>
+        <g fill="#c1e2f5">
+          <rect class="bar" x="12"  y="96"  width="20" height="32"  style="transition-delay:.15s"/>
+          <rect class="bar" x="56"  y="86"  width="20" height="42"  style="transition-delay:.25s"/>
+          <rect class="bar" x="100" y="70"  width="20" height="58"  style="transition-delay:.35s"/>
+          <rect class="bar" x="144" y="58"  width="20" height="70"  style="transition-delay:.45s"/>
+          <rect class="bar" x="188" y="40"  width="20" height="88"  style="transition-delay:.55s"/>
+          <rect class="bar" x="232" y="26"  width="20" height="102" style="transition-delay:.65s"/>
+          <rect class="bar" x="276" y="10"  width="20" height="118" style="transition-delay:.75s"/>
+        </g>
+        <polyline class="path" points="22,100 66,90 110,74 154,62 198,44 242,30 286,14"
+          fill="none" stroke="#033e60" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+        <circle cx="286" cy="14" r="4" fill="#2e94b8"/>
+      </svg>
+      <div class="plot-ft">
+        <span class="mono">Month 01</span>
+        <span class="mono">Month 07</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="tide-wrap" aria-hidden="true">
     <svg class="tide" viewBox="0 0 1200 60" preserveAspectRatio="none">
       <path d="M0 30 Q 50 10, 100 30 T 200 30 T 300 30 T 400 30 T 500 30 T 600 30 T 700 30 T 800 30 T 900 30 T 1000 30 T 1100 30 T 1200 30"/>
     </svg>
+  </div>
+</section>
 
-    <div class="stat-strip">
-      <div class="wrap">
-        <div class="stat"><b>5+</b><span>Brands scaled</span></div>
-        <div class="stat"><b>2.4x</b><span>Average paid media ROAS</span></div>
-        <div class="stat"><b>1 yr</b><span>Building measurable growth</span></div>
+<!-- MARQUEE -->
+<div class="marq">
+  <div class="marq-track" id="mq1">
+    <span>Brand Strategy</span><span>Social Media</span><span>Content Creation</span><span>Paid Advertising</span><span>Website Design</span><span>One Day Websites</span><span>Performance Marketing</span><span>Creative Consulting</span>
+    <span>Brand Strategy</span><span>Social Media</span><span>Content Creation</span><span>Paid Advertising</span><span>Website Design</span><span>One Day Websites</span><span>Performance Marketing</span><span>Creative Consulting</span>
+  </div>
+</div>
+
+<!-- ================= 02 LEDGER ================= -->
+<section id="ledger" data-sec="Ledger" class="ledger">
+  <div class="led">
+    <span class="mono idx">(01)</span>
+    <div class="num"><span class="cnt" data-to="180" data-pre="+">0</span><i>%</i></div>
+    <p class="lab">Average revenue growth across active accounts</p>
+  </div>
+  <div class="led">
+    <span class="mono idx">(02)</span>
+    <div class="num"><span class="cnt" data-to="5">0</span><i>+</i></div>
+    <p class="lab">Brands scaled from first audit to profitable spend</p>
+  </div>
+  <div class="led">
+    <span class="mono idx">(03)</span>
+    <div class="num"><span class="cnt" data-to="2.4" data-dec="1">0</span><i>x</i></div>
+    <p class="lab">Average paid media return on ad spend</p>
+  </div>
+  <div class="led">
+    <span class="mono idx">(04)</span>
+    <div class="num"><span class="cnt" data-to="1">0</span><i>yr</i></div>
+    <p class="lab">Building measurable growth, week over week</p>
+  </div>
+</section>
+
+<!-- ================= 03 SERVICES ================= -->
+<section id="services" data-sec="Services" class="pad">
+  <div class="sec-head">
+    <div class="sec-tag">
+      <span class="n">(03)</span>
+      <span class="t">Capabilities</span>
+    </div>
+    <div>
+      <h2 class="display h-lg">
+        <span class="clip"><span>One team,</span></span>
+        <span class="clip"><span>every growth <em>lever.</em></span></span>
+      </h2>
+      <div class="svc-intro">
+        <p class="lede rv">From the first strategy session to running paid campaigns, Salsette covers the full brand to revenue journey, so nothing gets lost between agencies.</p>
       </div>
     </div>
-  </section>
+  </div>
 
-  <!-- SERVICES -->
-  <section id="services">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">What We Do</span>
-        <h2>One team, every growth lever.</h2>
-        <p>From first strategy session to running paid campaigns, Salsette covers the full brand-to-revenue journey — so nothing gets lost between agencies.</p>
+  <div class="svc-table">
+    <a class="row" href="#contact" data-cur>
+      <span class="r-n">(01)</span>
+      <span class="r-t">Brand Strategy</span>
+      <span class="r-d">Positioning, voice, and identity built around how your audience actually decides.</span>
+      <span class="r-x">+</span>
+    </a>
+    <a class="row" href="#contact" data-cur>
+      <span class="r-n">(02)</span>
+      <span class="r-t">Social Media Management</span>
+      <span class="r-d">Consistent, on brand presence that turns followers into a real community.</span>
+      <span class="r-x">+</span>
+    </a>
+    <a class="row" href="#contact" data-cur>
+      <span class="r-n">(03)</span>
+      <span class="r-t">Content Creation</span>
+      <span class="r-d">Photo, video, and copy produced to convert, not just to post.</span>
+      <span class="r-x">+</span>
+    </a>
+    <a class="row" href="#contact" data-cur>
+      <span class="r-n">(04)</span>
+      <span class="r-t">Paid Advertising</span>
+      <span class="r-d">Meta and Google campaigns built for profitable scale, not vanity clicks.</span>
+      <span class="r-x">+</span>
+    </a>
+    <a class="row" href="#contact" data-cur>
+      <span class="r-n">(05)</span>
+      <span class="r-t">Website Design</span>
+      <span class="r-d">Fast, premium sites engineered to hold attention and close the sale.</span>
+      <span class="r-x">+</span>
+    </a>
+    <a class="row" href="#oneday" data-cur>
+      <span class="r-n">(06)</span>
+      <span class="r-t">One Day Websites <b class="tag-new">New</b></span>
+      <span class="r-d">A gorgeous one page site, designed, built, and handed over to you in 24 hours.</span>
+      <span class="r-x">+</span>
+    </a>
+    <a class="row" href="#contact" data-cur>
+      <span class="r-n">(07)</span>
+      <span class="r-t">Performance Marketing</span>
+      <span class="r-d">Full funnel tracking and optimization tied directly to revenue, not reach.</span>
+      <span class="r-x">+</span>
+    </a>
+    <a class="row" href="#contact" data-cur>
+      <span class="r-n">(08)</span>
+      <span class="r-t">Creative Consulting</span>
+      <span class="r-d">An outside creative director's eye on your next launch, rebrand, or campaign.</span>
+      <span class="r-x">+</span>
+    </a>
+  </div>
+</section>
+
+<!-- ================= 04 ONE DAY WEBSITE ================= -->
+<section id="oneday" data-sec="24 Hours" class="day">
+  <div class="day-in pad">
+    <div class="day-top mono">
+      <span>(04) New Service</span>
+      <span>One Page. One Day.</span>
+      <span>Slots Open</span>
+    </div>
+
+    <div class="day-grid">
+      <div>
+        <h2 class="display h-lg">
+          <span class="clip"><span>A gorgeous website.</span></span>
+          <span class="clip"><span>In your hands <em>tomorrow.</em></span></span>
+        </h2>
+        <p class="lede rv">One page. Fully designed, fully responsive, written to convert, and handed over within 24 hours. No six week timeline, no revision spiral, no waiting on an agency queue. You brief us in the morning, you launch the next day.</p>
+
+        <div class="day-list">
+          <div class="rv"><b>(01)</b><p>Custom designed around your brand, never a template you have seen before.</p></div>
+          <div class="rv"><b>(02)</b><p>Copy written to sell, structured around the one action you want visitors to take.</p></div>
+          <div class="rv"><b>(03)</b><p>Built fast and mobile first, so it loads before a visitor thinks about leaving.</p></div>
+          <div class="rv"><b>(04)</b><p>Handed over live, with the files, the hosting, and the analytics already wired.</p></div>
+        </div>
+
+        <div style="margin-top:34px" class="rv">
+          <a href="#contact" class="btn onlight mag" data-cur><s>Claim a Build Slot</s><span class="ar">&rarr;</span></a>
+        </div>
       </div>
-      <div class="services-grid reveal">
-        <div class="service-card">
-          <span class="num">01</span>
-          <div><h3>Brand Strategy</h3><p>Positioning, voice, and identity built around how your audience actually decides.</p></div>
+
+      <div class="clock rv">
+        <div class="clock-hd">
+          <span class="mono">Turnaround</span>
+          <span class="mono"><i class="dot-live" style="display:inline-block;vertical-align:middle;margin-right:6px"></i>Counting</span>
         </div>
-        <div class="service-card">
-          <span class="num">02</span>
-          <div><h3>Social Media Management</h3><p>Consistent, on-brand presence that turns followers into a real community.</p></div>
-        </div>
-        <div class="service-card">
-          <span class="num">03</span>
-          <div><h3>Content Creation</h3><p>Photo, video, and copy produced to convert — not just to post.</p></div>
-        </div>
-        <div class="service-card">
-          <span class="num">04</span>
-          <div><h3>Paid Advertising</h3><p>Meta and Google campaigns built for profitable scale, not vanity clicks.</p></div>
-        </div>
-        <div class="service-card">
-          <span class="num">05</span>
-          <div><h3>Website Design</h3><p>Fast, premium sites engineered to hold attention and close the sale.</p></div>
-        </div>
-        <div class="service-card">
-          <span class="num">06</span>
-          <div><h3>Performance Marketing</h3><p>Full-funnel tracking and optimization tied directly to revenue, not reach.</p></div>
-        </div>
-        <div class="service-card">
-          <span class="num">07</span>
-          <div><h3>Creative Consulting</h3><p>An outside creative director's eye on your next launch, rebrand, or campaign.</p></div>
-        </div>
-        <div class="service-card" style="background:var(--c5);justify-content:center;">
-          <div><h3 style="color:#fff;">Ready to talk?</h3><p style="color:var(--c1);margin-top:10px;">Let's map your growth plan in a free 20-minute call.</p>
-          <a href="#contact" class="btn btn-light js-open-modal" style="margin-top:20px;">Book a Discovery Call</a></div>
+        <div class="clock-big"><span class="cnt" data-to="24">00</span><i>HRS</i></div>
+        <p class="clock-sub mono">Brief to live handover</p>
+        <div class="clock-steps">
+          <div class="cstep"><b>09:00</b><span>You send copy, brand assets, and one reference you like.</span></div>
+          <div class="cstep"><b>13:00</b><span>First design direction lands in your inbox.</span></div>
+          <div class="cstep"><b>19:00</b><span>Full page built, responsive, and ready for your notes.</span></div>
+          <div class="cstep"><b>09:00</b><span>Live, handed over, and yours to keep.</span></div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- WHY SALSETTE -->
-  <section class="tint">
-    <div class="wrap why-grid">
-      <div class="why-img reveal">
-        <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" alt="Strategy and analytics workspace">
+<div class="marq pale rev">
+  <div class="marq-track">
+    <span>Brief Today</span><span>Launch Tomorrow</span><span>One Page</span><span>Twenty Four Hours</span><span>Built To Convert</span><span>Yours To Keep</span>
+    <span>Brief Today</span><span>Launch Tomorrow</span><span>One Page</span><span>Twenty Four Hours</span><span>Built To Convert</span><span>Yours To Keep</span>
+  </div>
+</div>
+
+<!-- ================= 05 METHOD ================= -->
+<section id="method" data-sec="Method" class="pad" style="padding-top:0">
+  <div class="sec-head">
+    <div class="sec-tag">
+      <span class="n">(05)</span>
+      <span class="t">Why Salsette</span>
+    </div>
+    <div style="padding-bottom:clamp(30px,4vw,56px)">
+      <h2 class="display h-lg">
+        <span class="clip"><span>Creative that's led by</span></span>
+        <span class="clip"><span><em>data,</em> not guesswork.</span></span>
+      </h2>
+    </div>
+  </div>
+
+  <div class="method">
+    <div class="mcell rv">
+      <span class="bigno">01</span>
+      <div class="swatch"><i></i></div>
+      <h3>Strategic first</h3>
+      <p>Every campaign starts with a growth thesis, not a mood board. We decide what has to be true for the numbers to move, then we build to that.</p>
+    </div>
+    <div class="mcell rv">
+      <span class="bigno">02</span>
+      <div class="swatch"><i></i></div>
+      <h3>Data driven</h3>
+      <p>We track cost per result and revenue, and adjust weekly, not quarterly. You always know what a rupee of spend is returning.</p>
+    </div>
+    <div class="mcell rv">
+      <span class="bigno">03</span>
+      <div class="swatch"><i></i></div>
+      <h3>Creatively obsessed</h3>
+      <p>Strong ideas still need craft. Our in house creatives make sure every asset looks premium enough to earn the click it is paying for.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 PROCESS ================= -->
+<section id="process" data-sec="Process" class="pad">
+  <div class="sec-head">
+    <div class="sec-tag">
+      <span class="n">(06)</span>
+      <span class="t">Sequence</span>
+    </div>
+    <div>
+      <h2 class="display h-lg">
+        <span class="clip"><span>Three steps.</span></span>
+        <span class="clip"><span>No <em>detours.</em></span></span>
+      </h2>
+    </div>
+  </div>
+
+  <div class="proc">
+    <div class="pstep rv">
+      <span class="pn">01</span>
+      <h3>Discover</h3>
+      <p>We audit your brand, market, and numbers to find where the growth actually is. You get the map before anyone touches a design file.</p>
+    </div>
+    <div class="pstep rv">
+      <span class="pn">02</span>
+      <h3>Create</h3>
+      <p>Strategy becomes content, campaigns, and design, all built to a premium standard by one team that talks to itself.</p>
+    </div>
+    <div class="pstep rv">
+      <span class="pn">03</span>
+      <h3>Grow</h3>
+      <p>We launch, measure, and optimize weekly against revenue, not just reach. What works gets more budget. What doesn't gets cut.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 FAQ ================= -->
+<section id="faq" data-sec="Queries" class="pad" style="padding-bottom:clamp(50px,7vw,100px)">
+  <div class="sec-head">
+    <div class="sec-tag">
+      <span class="n">(07)</span>
+      <span class="t">Queries</span>
+    </div>
+    <div>
+      <h2 class="display h-lg">
+        <span class="clip"><span>Frequently asked</span></span>
+        <span class="clip"><span><em>questions.</em></span></span>
+      </h2>
+    </div>
+  </div>
+
+  <div class="faq">
+    <div class="qa">
+      <button class="qa-btn" data-cur><span class="qn mono">(01)</span><span class="qt">Who does Salsette work with?</span><span class="qx">+</span></button>
+      <div class="qa-body"><div><p>Creators, early stage startups, and established businesses who want brand and growth handled by one team instead of five vendors.</p></div></div>
+    </div>
+    <div class="qa">
+      <button class="qa-btn" data-cur><span class="qn mono">(02)</span><span class="qt">How fast will we see results?</span><span class="qx">+</span></button>
+      <div class="qa-body"><div><p>Most clients see measurable movement in paid channels within 3 to 4 weeks, with brand and organic growth building over 90 days.</p></div></div>
+    </div>
+    <div class="qa">
+      <button class="qa-btn" data-cur><span class="qn mono">(03)</span><span class="qt">How does the one day website work?</span><span class="qx">+</span></button>
+      <div class="qa-body"><div><p>You send your copy, brand assets, and a reference or two in the morning. We design, build, and hand over a live one page site within 24 hours. If you want changes after handover, the first round is included.</p></div></div>
+    </div>
+    <div class="qa">
+      <button class="qa-btn" data-cur><span class="qn mono">(04)</span><span class="qt">Do you work month to month?</span><span class="qx">+</span></button>
+      <div class="qa-body"><div><p>Yes. We earn renewal through results. Most engagements run month to month after an initial 90 day growth sprint.</p></div></div>
+    </div>
+    <div class="qa">
+      <button class="qa-btn" data-cur><span class="qn mono">(05)</span><span class="qt">What does a discovery call involve?</span><span class="qx">+</span></button>
+      <div class="qa-body"><div><p>A free 20 minute conversation about your goals, current numbers, and whether we are the right fit. No deck, no pressure.</p></div></div>
+    </div>
+    <div class="qa">
+      <button class="qa-btn" data-cur><span class="qn mono">(06)</span><span class="qt">Can you handle both content and paid ads?</span><span class="qx">+</span></button>
+      <div class="qa-body"><div><p>That is the point of Salsette. One team producing the creative and running the media it appears in, so nothing gets lost in handoff.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 CONTACT ================= -->
+<section id="contact" data-sec="Contact" class="cta">
+  <div class="cta-in pad">
+    <div class="cta-top mono">
+      <span>(08) Let's Talk Growth</span>
+      <span>Free 20 Minute Call</span>
+      <span>No Obligation</span>
+    </div>
+
+    <div class="cta-grid">
+      <div>
+        <h2 class="display h-lg">
+          <span class="clip"><span>Ready to turn</span></span>
+          <span class="clip"><span>attention into <em>revenue?</em></span></span>
+        </h2>
+        <p class="lede rv">Book a free 20 minute discovery call and leave with a clear growth plan. No obligation, no deck, no pressure.</p>
+
+        <div class="cta-direct rv">
+          <a href="mailto:salsette.in@gmail.com" data-cur><span class="k">Email</span><span class="v">salsette.in@gmail.com</span></a>
+          <a href="tel:+919579720572" data-cur><span class="k">Phone</span><span class="v">+91 95797 20572</span></a>
+          <a href="https://instagram.com/salsette.official" target="_blank" rel="noopener" data-cur><span class="k">Instagram</span><span class="v">@salsette.official</span></a>
+          <div><span class="k">Location</span><span class="v">Mumbai, India</span></div>
+        </div>
       </div>
-      <div class="reveal">
-        <span class="eyebrow">Why Salsette</span>
-        <h2 style="margin-top:14px;">Creative that's led by data, not guesswork.</h2>
-        <div class="why-list" style="margin-top:36px;">
-          <div class="why-item">
-            <div class="ico">◆</div>
-            <div><h3>Strategic first</h3><p>Every campaign starts with a growth thesis, not a mood board.</p></div>
+
+      <div>
+        <form class="form rv" id="form" novalidate>
+          <div class="form-hd">
+            <span class="mono" style="color:var(--navy)">Discovery request</span>
+            <span class="mono" style="color:var(--mid)">01 / 01</span>
           </div>
-          <div class="why-item">
-            <div class="ico">▲</div>
-            <div><h3>Data-driven</h3><p>We track cost per result and revenue, and adjust weekly, not quarterly.</p></div>
+          <div class="field"><label for="f-name">Full name</label><input id="f-name" name="name" type="text" placeholder="Your name" required></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" placeholder="you@company.com" required></div>
+          <div class="field"><label for="f-co">Company or brand name</label><input id="f-co" name="company" type="text" placeholder="Brand name"></div>
+          <div class="field">
+            <label for="f-goal">What are you looking to grow?</label>
+            <select id="f-goal" name="goal">
+              <option>Brand strategy</option>
+              <option>Social media management</option>
+              <option>Content creation</option>
+              <option>Paid advertising</option>
+              <option>Website design</option>
+              <option>One day website</option>
+              <option>Not sure yet</option>
+            </select>
           </div>
-          <div class="why-item">
-            <div class="ico">●</div>
-            <div><h3>Creatively obsessed</h3><p>Strong ideas still need craft — our in-house creatives make sure it looks premium.</p></div>
-          </div>
+          <div class="field"><label for="f-note">Anything else we should know? (optional)</label><textarea id="f-note" name="note" rows="2" placeholder="Current numbers, timeline, budget range"></textarea></div>
+          <button type="submit" class="btn" data-cur><s>Request my discovery call</s><span class="ar">&rarr;</span></button>
+          <p class="form-note mono">No spam, ever. We only use this to schedule your call.</p>
+        </form>
+
+        <div class="form-ok" id="formOk">
+          <b>Request received.</b>
+          <p>Thanks. We will email you within one business day to find a time that works.</p>
         </div>
       </div>
     </div>
-  </section>
-
-  <!-- PROCESS -->
-  <section id="process">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">How We Work</span>
-        <h2>Three steps. No detours.</h2>
-      </div>
-      <div class="process-wrap reveal">
-        <div class="process-grid">
-          <div class="process-step">
-            <div class="num-badge">1</div>
-            <h3>Discover</h3>
-            <p>We audit your brand, market, and numbers to find where the growth actually is.</p>
-          </div>
-          <div class="process-step">
-            <div class="num-badge">2</div>
-            <h3>Create</h3>
-            <p>Strategy becomes content, campaigns, and design — built to a premium standard.</p>
-          </div>
-          <div class="process-step">
-            <div class="num-badge">3</div>
-            <h3>Grow</h3>
-            <p>We launch, measure, and optimize weekly against revenue, not just reach.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ -->
-  <section class="tint" id="faq">
-    <div class="wrap">
-      <div class="section-head reveal">
-        <span class="eyebrow">Good to Know</span>
-        <h2>Frequently asked questions.</h2>
-      </div>
-      <div class="faq-list reveal">
-        <div class="faq-item">
-          <button class="faq-q">Who does Salsette work with? <span class="plus"></span></button>
-          <div class="faq-a"><p>Creators, early-stage startups, and established businesses who want brand and growth handled by one team instead of five vendors.</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q">How fast will we see results? <span class="plus"></span></button>
-          <div class="faq-a"><p>Most clients see measurable movement in paid channels within 3–4 weeks, with brand and organic growth building over 90 days.</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q">Do you work month-to-month? <span class="plus"></span></button>
-          <div class="faq-a"><p>Yes. We earn renewal through results — most engagements run month-to-month after an initial 90-day growth sprint.</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q">What does a discovery call involve? <span class="plus"></span></button>
-          <div class="faq-a"><p>A free 20-minute conversation about your goals, current numbers, and whether we're the right fit — no deck, no pressure.</p></div>
-        </div>
-        <div class="faq-item">
-          <button class="faq-q">Can you handle both content and paid ads? <span class="plus"></span></button>
-          <div class="faq-a"><p>That's the point of Salsette — one team producing the creative and running the media it appears in, so nothing gets lost in handoff.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FINAL CTA -->
-  <section id="contact">
-    <div class="wrap">
-      <div class="final-cta reveal">
-        <span class="eyebrow" style="color:var(--c2);"><span style="color:var(--c2);">●</span> Let's Talk Growth</span>
-        <h2 style="margin-top:16px;">Ready to turn attention into revenue?</h2>
-        <p>Book a free 20-minute discovery call — leave with a clear growth plan, no obligation.</p>
-        <div class="hero-ctas">
-          <a href="#contact" class="btn btn-light js-open-modal">Book a Discovery Call</a>
-          <a href="#services" class="btn btn-outline-light">What We Do</a>
-        </div>
-        <svg class="tide" viewBox="0 0 1200 60" preserveAspectRatio="none">
-          <path d="M0 30 Q 50 10, 100 30 T 200 30 T 300 30 T 400 30 T 500 30 T 600 30 T 700 30 T 800 30 T 900 30 T 1000 30 T 1100 30 T 1200 30"/>
-        </svg>
-      </div>
-    </div>
-  </section>
+  </div>
+</section>
 
 </main>
 
+<!-- ================= FOOTER ================= -->
 <footer>
-  <div class="wrap">
-    <div class="foot-grid">
+  <div class="tide-wrap dark" aria-hidden="true">
+    <svg class="tide" viewBox="0 0 1200 60" preserveAspectRatio="none">
+      <path d="M0 30 Q 50 10, 100 30 T 200 30 T 300 30 T 400 30 T 500 30 T 600 30 T 700 30 T 800 30 T 900 30 T 1000 30 T 1100 30 T 1200 30"/>
+    </svg>
+  </div>
+  <div class="f-in pad">
+    <div class="f-grid">
       <div>
-        <a href="#top" class="logo">Sal<span>sette</span></a>
-        <p class="foot-tag">A creative growth agency for creators, startups, and businesses who want brand and revenue moving together.</p>
+        <a href="#top" class="logo" data-cur>Sal<span>sette</span></a>
+        <p class="f-tag">A creative growth agency for creators, startups, and businesses who want brand and revenue moving together.</p>
       </div>
-      <div class="foot-col">
+      <div class="f-col">
         <h4>Explore</h4>
-        <a href="#services">Services</a>
-        <a href="#process">Process</a>
-        <a href="#faq">FAQ</a>
+        <a href="#services" data-cur>Services</a>
+        <a href="#oneday" data-cur>24hr Websites</a>
+        <a href="#process" data-cur>Process</a>
+        <a href="#faq" data-cur>FAQ</a>
       </div>
-      <div class="foot-col">
+      <div class="f-col">
         <h4>Contact</h4>
-        <a href="mailto:salsette.in@gmail.com">salsette.in@gmail.com</a>
-        <a href="tel:+919579720572">+91 95797 20572</a>
-        <p>Mumbai</p>
+        <a href="mailto:salsette.in@gmail.com" data-cur>salsette.in@gmail.com</a>
+        <a href="tel:+919579720572" data-cur>+91 95797 20572</a>
+        <p>Mumbai, India</p>
       </div>
-      <div class="foot-col">
-        <h4>Follow</h4>
-        <div class="socials">
-          <a href="https://www.instagram.com/salsette.official/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">IG</a>
-        </div>
+      <div class="f-col">
+        <h4>Social</h4>
+        <a href="https://instagram.com/salsette.official" target="_blank" rel="noopener" data-cur>@salsette.official</a>
+        <a href="#contact" data-cur>Book a discovery call</a>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>© 2026 Salsette Creative Growth Agency. All rights reserved.</span>
-      <span>Privacy Policy · Terms</span>
+    <div class="f-word" aria-hidden="true">SALSETTE</div>
+    <div class="f-bot mono">
+      <span>&copy; 2026 Salsette Creative Growth Agency</span>
+      <span>Built in Mumbai</span>
+      <span><a href="#" data-cur>Privacy Policy</a> / <a href="#" data-cur>Terms</a></span>
     </div>
   </div>
 </footer>
 
-<div class="modal-overlay" id="bookingModal">
-  <div class="modal-box">
-    <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
-
-    <div id="formView">
-      <span class="eyebrow">Discovery Call</span>
-      <h3>Let's map your growth plan.</h3>
-      <p class="modal-sub">Tell us a bit about your brand — we'll reply within one business day to schedule your free 20-minute call.</p>
-
-      <form id="bookingForm" action="https://api.web3forms.com/submit" method="POST">
-        <input type="hidden" name="access_key" value="38e438ca-d00e-4c7f-9d0f-7261b334ed9d">
-        <input type="hidden" name="subject" value="New Discovery Call Request — Salsette">
-        <input type="hidden" name="from_name" value="Salsette Website">
-        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
-        <div class="form-field">
-          <label for="f-name">Full name</label>
-          <input type="text" id="f-name" name="name" required placeholder="Jane Cooper">
-        </div>
-        <div class="form-field">
-          <label for="f-email">Email</label>
-          <input type="email" id="f-email" name="email" required placeholder="jane@company.com">
-        </div>
-        <div class="form-field">
-          <label for="f-company">Company / brand name</label>
-          <input type="text" id="f-company" name="company" placeholder="Northline Goods">
-        </div>
-        <div class="form-field">
-          <label for="f-goal">What are you looking to grow?</label>
-          <select id="f-goal" name="goal">
-            <option>Brand strategy</option>
-            <option>Social media management</option>
-            <option>Content creation</option>
-            <option>Paid advertising</option>
-            <option>Website design</option>
-            <option>Not sure yet</option>
-          </select>
-        </div>
-        <div class="form-field">
-          <label for="f-notes">Anything else we should know? (optional)</label>
-          <textarea id="f-notes" name="notes" placeholder="Current revenue, timeline, links to your brand..."></textarea>
-        </div>
-        <button type="submit" class="btn btn-primary">Request my discovery call</button>
-        <p class="modal-note">No spam, ever. We'll only use this to reply about your call.</p>
-      </form>
-    </div>
-
-    <div class="form-success" id="formSuccess">
-      <div class="check">✓</div>
-      <h3>Request received.</h3>
-      <p class="modal-sub">Thanks — we'll email you within one business day to find a time that works.</p>
-    </div>
-  </div>
-</div>
+<!-- CURSOR -->
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
 
 <script>
-  // Reveal on scroll
-  const revealEls = document.querySelectorAll('.reveal');
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-  },{threshold:0.15});
-  revealEls.forEach(el=>io.observe(el));
+(function(){
+'use strict';
+var RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var $  = function(s,c){return (c||document).querySelector(s);};
+var $$ = function(s,c){return Array.prototype.slice.call((c||document).querySelectorAll(s));};
 
-  // FAQ accordion
-  document.querySelectorAll('.faq-item').forEach(item=>{
-    const q = item.querySelector('.faq-q');
-    const a = item.querySelector('.faq-a');
-    q.addEventListener('click',()=>{
-      const isOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item.open').forEach(o=>{
-        if(o!==item){ o.classList.remove('open'); o.querySelector('.faq-a').style.maxHeight = null; }
+/* ---------------- 00 LOADER ---------------- */
+(function(){
+  var pctEl=$('#loadPct'), barEl=$('#loadBar'), wordEl=$('#loadWord'),
+      statEl=$('#loadStatus'), loader=$('#loader');
+  var target='SALSETTE', chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ#%@*/';
+  var stages=['Init','Strategy','Content','Media','Ready'];
+  var p=0, it=0;
+
+  var scramble=setInterval(function(){
+    wordEl.textContent = target.split('').map(function(c,i){
+      return i < it ? c : chars[Math.floor(Math.random()*chars.length)];
+    }).join('');
+    it += 0.34;
+    if(it >= target.length){ wordEl.textContent=target; clearInterval(scramble); }
+  }, 40);
+
+  var tick=setInterval(function(){
+    p += Math.random()*4 + 1.6;
+    if(p>=100) p=100;
+    pctEl.textContent = String(Math.floor(p)).padStart(3,'0');
+    barEl.style.width = p+'%';
+    statEl.textContent = stages[Math.min(4, Math.floor(p/21))];
+    if(p>=100){
+      clearInterval(tick); clearInterval(scramble);
+      wordEl.textContent=target;
+      setTimeout(finish, 340);
+    }
+  }, RM ? 6 : 26);
+
+  function finish(){
+    loader.classList.add('done');
+    document.body.classList.remove('locked');
+    $('#hud').classList.add('in');
+    setTimeout(function(){
+      $$('.hero .clip').forEach(function(el,i){
+        setTimeout(function(){ el.classList.add('in'); }, i*110);
       });
-      if(isOpen){ item.classList.remove('open'); a.style.maxHeight = null; }
-      else{ item.classList.add('open'); a.style.maxHeight = a.scrollHeight + 'px'; }
+      $$('.hero .rv').forEach(function(el,i){
+        setTimeout(function(){ el.classList.add('in'); }, 380 + i*130);
+      });
+      setTimeout(function(){ $('#plot').classList.add('in'); }, 620);
+      runCounters($$('.ledger .cnt'));
+    }, 220);
+    setTimeout(function(){ loader.style.display='none'; }, 1300);
+  }
+})();
+
+/* ---------------- CLOCK (IST) ---------------- */
+(function(){
+  var el=$('#hudClock');
+  var fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kolkata',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
+  function t(){ el.textContent = fmt.format(new Date()); }
+  t(); setInterval(t,1000);
+})();
+
+/* ---------------- SCROLL REVEALS ---------------- */
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(!e.isIntersecting) return;
+    e.target.classList.add('in');
+    if(e.target.classList.contains('cnt-host')) runCounters($$('.cnt', e.target));
+    io.unobserve(e.target);
+  });
+}, {threshold:0.16, rootMargin:'0px 0px -8% 0px'});
+
+$$('.rv, .clip, .mcell, .plot').forEach(function(el){
+  if(el.closest('.hero')) return;
+  io.observe(el);
+});
+
+/* ---------------- COUNTERS ---------------- */
+function runCounters(list){
+  list.forEach(function(el){
+    if(el.dataset.done) return;
+    el.dataset.done='1';
+    var to  = parseFloat(el.dataset.to);
+    var dec = parseInt(el.dataset.dec||'0',10);
+    var pre = el.dataset.pre||'';
+    var dur = 1500, t0=null;
+    function step(ts){
+      if(!t0) t0=ts;
+      var p = Math.min((ts-t0)/dur, 1);
+      var e = 1 - Math.pow(1-p, 3);
+      el.textContent = pre + (to*e).toFixed(dec);
+      if(p<1) requestAnimationFrame(step);
+      else el.textContent = pre + to.toFixed(dec);
+    }
+    requestAnimationFrame(step);
+  });
+}
+var cio = new IntersectionObserver(function(es){
+  es.forEach(function(e){
+    if(!e.isIntersecting) return;
+    runCounters($$('.cnt', e.target));
+    cio.unobserve(e.target);
+  });
+},{threshold:0.4});
+$$('.ledger, .clock').forEach(function(el){ cio.observe(el); });
+
+/* ---------------- HUD: progress + active section ---------------- */
+(function(){
+  var prog=$('#prog'), hudSec=$('#hudSec');
+  var secs=$$('section[data-sec]');
+  var last='';
+  var chars='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  var scrTimer=null;
+
+  function setSection(name){
+    if(name===last) return;
+    last=name;
+    if(RM){ hudSec.textContent=name; return; }
+    clearInterval(scrTimer);
+    var it=0;
+    scrTimer=setInterval(function(){
+      hudSec.textContent = name.split('').map(function(c,i){
+        if(c===' ') return ' ';
+        return i<it ? c : chars[Math.floor(Math.random()*26)];
+      }).join('');
+      it += 0.5;
+      if(it>=name.length){ hudSec.textContent=name; clearInterval(scrTimer); }
+    },28);
+  }
+
+  var ticking=false;
+  function update(){
+    ticking=false;
+    var st=window.pageYOffset;
+    var h=document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.width = (h>0 ? (st/h)*100 : 0) + '%';
+
+    var mid = st + window.innerHeight*0.35, active=0;
+    secs.forEach(function(s,i){
+      if(s.offsetTop <= mid) active=i;
+    });
+    setSection(secs[active].dataset.sec);
+  }
+  window.addEventListener('scroll', function(){
+    if(!ticking){ requestAnimationFrame(update); ticking=true; }
+  }, {passive:true});
+  window.addEventListener('resize', update, {passive:true});
+  update();
+})();
+
+/* ---------------- BURGER / DRAWER ---------------- */
+(function(){
+  var b=$('#burger'), d=$('#drawer');
+  b.addEventListener('click', function(){
+    b.classList.toggle('x');
+    d.classList.toggle('open');
+    document.body.classList.toggle('locked', d.classList.contains('open'));
+  });
+  $$('#drawer a').forEach(function(a){
+    a.addEventListener('click', function(){
+      b.classList.remove('x'); d.classList.remove('open');
+      document.body.classList.remove('locked');
     });
   });
+})();
 
-  // Header shrink
-  const header = document.getElementById('site-header');
-  window.addEventListener('scroll',()=>{
-    header.style.padding = window.scrollY > 40 ? '12px 0' : '20px 0';
-  });
-
-  // Mobile menu (simple toggle of nav-links visibility)
-  const toggle = document.querySelector('.menu-toggle');
-  const links = document.querySelector('.nav-links');
-  toggle.addEventListener('click',()=>{
-    const shown = links.style.display === 'flex';
-    links.style.display = shown ? 'none' : 'flex';
-    if(!shown){
-      links.style.cssText = 'display:flex;position:absolute;top:64px;left:0;right:0;background:#fff;flex-direction:column;padding:20px 32px;gap:18px;box-shadow:0 20px 30px -20px rgba(3,62,96,.3);';
-    }
-  });
-
-  // Booking modal
-  const modal = document.getElementById('bookingModal');
-  const modalClose = document.getElementById('modalClose');
-  const formView = document.getElementById('formView');
-  const formSuccess = document.getElementById('formSuccess');
-  const bookingForm = document.getElementById('bookingForm');
-
-  function openModal(e){
-    if(e) e.preventDefault();
-    modal.classList.add('active');
-    document.body.style.overflow = 'hidden';
+/* ---------------- FAQ ---------------- */
+(function(){
+  var items=$$('.qa');
+  function close(qa){
+    qa.classList.remove('open');
+    qa.querySelector('.qa-body').style.height='0px';
   }
-  function closeModal(){
-    modal.classList.remove('active');
-    document.body.style.overflow = '';
+  function open(qa){
+    qa.classList.add('open');
+    var body=qa.querySelector('.qa-body');
+    body.style.height = body.firstElementChild.offsetHeight + 'px';
   }
-
-  document.querySelectorAll('.js-open-modal').forEach(btn=>{
-    btn.addEventListener('click', openModal);
+  items.forEach(function(qa){
+    qa.querySelector('.qa-btn').addEventListener('click', function(){
+      var wasOpen=qa.classList.contains('open');
+      items.forEach(close);
+      if(!wasOpen) open(qa);
+    });
   });
-  modalClose.addEventListener('click', closeModal);
-  modal.addEventListener('click', (e)=>{ if(e.target === modal) closeModal(); });
-  document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') closeModal(); });
+  window.addEventListener('resize', function(){
+    items.forEach(function(qa){ if(qa.classList.contains('open')) open(qa); });
+  }, {passive:true});
+})();
 
-  bookingForm.addEventListener('submit', async function(e){
-    e.preventDefault();
-    const btn = bookingForm.querySelector('button[type="submit"]');
-    btn.textContent = 'Sending...';
-    btn.disabled = true;
-    try{
-      const res = await fetch(bookingForm.action, {
-        method: 'POST',
-        body: new FormData(bookingForm),
-        headers: { 'Accept': 'application/json' }
+/* ---------------- MAGNETIC BUTTONS ---------------- */
+if(!RM && window.matchMedia('(hover:hover)').matches){
+  $$('.mag').forEach(function(el){
+    el.addEventListener('mousemove', function(e){
+      var r=el.getBoundingClientRect();
+      var x=e.clientX-r.left-r.width/2, y=e.clientY-r.top-r.height/2;
+      el.style.transform='translate('+(x*0.22)+'px,'+(y*0.3)+'px)';
+    });
+    el.addEventListener('mouseleave', function(){ el.style.transform='translate(0,0)'; });
+  });
+}
+
+/* ---------------- CURSOR ---------------- */
+if(!RM && window.matchMedia('(hover:hover)').matches){
+  var cur=$('#cur'), curR=$('#curR');
+  var mx=0,my=0,rx=0,ry=0,on=false;
+  document.addEventListener('mousemove', function(e){
+    mx=e.clientX; my=e.clientY;
+    cur.style.transform='translate('+mx+'px,'+my+'px)';
+    if(!on){ on=true; cur.classList.add('on'); curR.classList.add('on'); }
+  }, {passive:true});
+  (function loop(){
+    rx += (mx-rx)*0.16; ry += (my-ry)*0.16;
+    curR.style.transform='translate('+rx+'px,'+ry+'px)';
+    requestAnimationFrame(loop);
+  })();
+  document.addEventListener('mouseover', function(e){
+    var t=e.target.closest('[data-cur], a, button');
+    curR.classList.toggle('big', !!t);
+  });
+  document.addEventListener('mouseleave', function(){
+    cur.classList.remove('on'); curR.classList.remove('on'); on=false;
+  });
+}
+
+/* ---------------- PARALLAX (footer wordmark + big numbers) ---------------- */
+if(!RM){
+  var pxEls=[{el:$('.f-word'), s:0.06}];
+  var pTick=false;
+  window.addEventListener('scroll', function(){
+    if(pTick) return; pTick=true;
+    requestAnimationFrame(function(){
+      pTick=false;
+      pxEls.forEach(function(o){
+        if(!o.el) return;
+        var r=o.el.getBoundingClientRect();
+        if(r.bottom<0 || r.top>window.innerHeight) return;
+        var d=(window.innerHeight - r.top) * o.s;
+        o.el.style.transform='translateX('+(-d*0.5)+'px)';
       });
-      if(res.ok){
-        formView.style.display = 'none';
-        formSuccess.classList.add('active');
-      } else {
-        alert('Something went wrong — please email us directly at salsette.in@gmail.com');
-        btn.textContent = 'Request my discovery call';
-        btn.disabled = false;
-      }
-    } catch(err){
-      alert('Something went wrong — please email us directly at salsette.in@gmail.com');
-      btn.textContent = 'Request my discovery call';
-      btn.disabled = false;
-    }
-  });
+    });
+  }, {passive:true});
+}
 
-  // Respect reduced motion
-  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    document.querySelectorAll('.tide path, .hero-badge').forEach(el=>{ el.style.animation='none'; });
+/* ---------------- FORM ---------------- */
+$('#form').addEventListener('submit', function(e){
+  e.preventDefault();
+  var f=e.target;
+  var name=f.name.value.trim(), email=f.email.value.trim();
+  if(!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){
+    var bad = !name ? f.name : f.email;
+    bad.style.borderBottomColor='#c0392b';
+    bad.focus();
+    setTimeout(function(){ bad.style.borderBottomColor=''; }, 1800);
+    return;
   }
-</script>
+  f.style.display='none';
+  $('#formOk').classList.add('show');
+});
 
+/* ---------------- SMOOTH ANCHORS (offset for HUD) ---------------- */
+$$('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    var id=a.getAttribute('href');
+    if(id==='#' || id.length<2) return;
+    var t=document.querySelector(id);
+    if(!t) return;
+    e.preventDefault();
+    var y=t.getBoundingClientRect().top + window.pageYOffset - 44;
+    window.scrollTo({top:y, behavior: RM ? 'auto' : 'smooth'});
+  });
+});
+
+})();
+</script>
 </body>
 </html>

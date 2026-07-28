@@ -1065,6 +1065,11 @@ footer .logo span{color:var(--sky);}
 
       <div>
         <form class="form rv" id="form" novalidate>
+          <!-- Web3Forms setup: replace YOUR_ACCESS_KEY_HERE with the key emailed to you from web3forms.com -->
+          <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+          <input type="hidden" name="subject" value="New discovery request — Salsette website">
+          <input type="hidden" name="from_name" value="Salsette Website">
+          <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
           <div class="form-hd">
             <span class="mono" style="color:var(--navy)">Discovery request</span>
             <span class="mono" style="color:var(--mid)">01 / 01</span>
@@ -1389,7 +1394,7 @@ if(!RM){
   }, {passive:true});
 }
 
-/* ---------------- FORM ---------------- */
+/* ---------------- FORM (Web3Forms) ---------------- */
 $('#form').addEventListener('submit', function(e){
   e.preventDefault();
   var f=e.target;
@@ -1401,8 +1406,32 @@ $('#form').addEventListener('submit', function(e){
     setTimeout(function(){ bad.style.borderBottomColor=''; }, 1800);
     return;
   }
-  f.style.display='none';
-  $('#formOk').classList.add('show');
+
+  var btn = f.querySelector('button[type="submit"]');
+  var btnLabel = btn ? btn.innerHTML : '';
+  if(btn){ btn.disabled = true; btn.innerHTML = '<s>Sending…</s>'; }
+
+  var formData = new FormData(f);
+
+  fetch('https://api.web3forms.com/submit', {
+    method: 'POST',
+    headers: { 'Accept': 'application/json' },
+    body: formData
+  })
+  .then(function(res){ return res.json(); })
+  .then(function(data){
+    if(data.success){
+      f.style.display='none';
+      $('#formOk').classList.add('show');
+    } else {
+      throw new Error(data.message || 'Submission failed');
+    }
+  })
+  .catch(function(err){
+    if(btn){ btn.disabled = false; btn.innerHTML = btnLabel; }
+    alert('Something went wrong sending your request. Please email us directly at salsette.in@gmail.com, or try again.');
+    console.error('Web3Forms error:', err);
+  });
 });
 
 /* ---------------- SMOOTH ANCHORS (offset for HUD) ---------------- */
